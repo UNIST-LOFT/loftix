@@ -15,6 +15,8 @@
   #:use-module (loftix synthesis)
   #:export (taosctha))
 
+(define %poc-timeout 30)                ;seconds
+
 (define (taosctha bug-id buggy-package)
   (let* ((poc (cadr (search-bug %buggy-packages bug-id)))
          (bin (in-vicinity "bin" (car poc)))
@@ -30,7 +32,7 @@
              '((guix build utils))
              #:builder
              #~(let ((omp-threads "8")
-                     (timeout "10"))
+                     (timeout (number->string #$%poc-timeout)))
                  (use-modules (guix build utils))
                  (sigaction SIGCHLD
                    (lambda _
@@ -114,7 +116,7 @@
              #:builder
              #~(let ((source (assoc-ref %build-inputs "source"))
                      (omp-threads "8")
-                     (timeout "10"))
+                     (timeout (number->string #$%poc-timeout)))
                  (use-modules (guix build utils))
                  (sigaction SIGCHLD
                    (lambda _
