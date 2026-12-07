@@ -197,10 +197,9 @@ of the proof-of-concept input files.
 
 ## libming
 
-- CVE-2016-9265: [division by zero][oss-sec-20161110-9]
+- CVE-2016-9265: [division by zero][ago-2016-9265]
 
       guix shell libming@0.4.7
-      listmp3 cve/2016/9265/34.mp3
       listmp3 cve/2016/9265/45.mp3
 
 - CVE-2018-8806: [use after free][libming-128]
@@ -413,6 +412,7 @@ of the proof-of-concept input files.
       guix shell zziplib@0.13.62
       unzzipcat-seeko cve/2017/5981/fail-assert.zip
 
+[ago-2016-9265]: https://blogs.gentoo.org/ago/2016/11/09/libming-listmp3-divide-by-zero-in-printmp3headers-listmp3-c
 [ago-2017-5974]: https://blogs.gentoo.org/ago/2017/02/09/zziplib-heap-based-buffer-overflow-in-__zzip_get32-fetch-c
 [ago-2017-5975]: https://blogs.gentoo.org/ago/2017/02/09/zziplib-heap-based-buffer-overflow-in-__zzip_get64-fetch-c
 [ago-2017-5976]: https://blogs.gentoo.org/ago/2017/02/09/zziplib-heap-based-buffer-overflow-in-zzip_mem_entry_extra_block-memdisk-c
