@@ -45,16 +45,16 @@
 (define-public bux
   (package
     (name "bux")
-    (version "2026.10.21")
+    (version "2026.12.07")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/UNIST-LOFT/loftix")
-             (commit "5b985d8fd8c1bead481040b0029137710a25c809")))
+             (commit "d04903150a5b116a2a17dfaac9c15d1887114b8b")))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1rqy0x8a4drn88v2lqhvcb7xhvm0pnpb5npm998wanmm03nwcam0"))))
+        (base32 "1r68y93inzmpaf835di9y8xbw31z0pxz7csmb3x6fqxz1n5d7bhi"))))
     (build-system copy-build-system)
     (arguments
      (list #:install-plan
