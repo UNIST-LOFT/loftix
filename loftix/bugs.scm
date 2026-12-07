@@ -486,8 +486,8 @@
               (patches (search-patches
                          "patches/libming-parallel-make.patch"))))
     (build-system gnu-build-system)
-    (arguments '(#:make-flags '("CFLAGS=-O2 -g -fcommon")
-                 #:tests? #f))
+    (arguments (list #:make-flags #~'("CFLAGS=-O2 -g -fcommon")
+                     #:tests? #f))
     (native-inputs (list autoconf automake bison flex libtool pkgconf swig))
     (inputs (list freetype giflib libpng))
     (synopsis "SWF output library")
