@@ -134,7 +134,7 @@ and congruence relations.")
 (define-public taosc
   (package
     (name "taosc")
-    (version "0.3.0-alpha.9")
+    (version "0.3.0-alpha.10")
     (source
      (origin
        (method fossil-fetch)
@@ -142,7 +142,7 @@ and congruence relations.")
              (uri "https://chim.loan/taosc")
              (check-in version)))
        (sha256
-        (base32 "1z37cfvaz9q26ribf6y4vp0kg504gjgcjhamspizz03xb4q5jwpn"))))
+        (base32 "09g3rimnvl178b8v9z54wz5jc7n4wrz4gy1igj8gb4xwjr903ns9"))))
     (build-system gnu-build-system)
     (arguments
      (list
