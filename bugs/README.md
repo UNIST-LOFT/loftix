@@ -465,7 +465,6 @@ of the proof-of-concept input files.
 [mozjpeg-268]: https://github.com/mozilla/mozjpeg/issues/268
 [oss-fuzz-42530604]: https://issues.oss-fuzz.com/issues/42530604
 [oss-sec-20161105-3]: https://www.openwall.com/lists/oss-security/2016/11/05/3
-[oss-sec-20161110-9]: https://www.openwall.com/lists/oss-security/2016/11/10/9
 [redhat-955808]: https://bugzilla.redhat.com/show_bug.cgi?id=955808
 [redhat-1319503]: https://bugzilla.redhat.com/show_bug.cgi?id=1319503
 [sourceware-21137]: https://sourceware.org/bugzilla/show_bug.cgi?id=21137
