@@ -6,9 +6,10 @@
 ;;; SPDX-FileCopyrightText: 2014 Eric Bavier
 ;;; SPDX-FileCopyrightText: 2014-2015 David Thompson
 ;;; SPDX-FileCopyrightText: 2016 Efraim Flashner
-;;; SPDX-FileCopyrightText: 2016 Tobias Geerinckx-Rice
+;;; SPDX-FileCopyrightText: 2016, 2020 Tobias Geerinckx-Rice
 ;;; SPDX-FileCopyrightText: 2017-2019 Marius Bakke
 ;;; SPDX-FileCopyrightText: 2024-2026 Nguyễn Gia Phong
+;;; SPDX-FileCopyrightText: 2025 Cayetano Santos
 ;;; SPDX-FileCopyrightText: 2025 bdunahu
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -26,11 +27,13 @@
   #:use-module (gnu packages fontutils)
   #:use-module (gnu packages image)
   #:use-module (gnu packages javascript)
+  #:use-module (gnu packages libevent)
   #:use-module (gnu packages mp3)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
   #:use-module (gnu packages swig)
+  #:use-module (gnu packages tls)
   #:use-module (gnu packages xml)
   #:use-module (gnu packages web)
   #:use-module (guix build-system)
@@ -738,6 +741,37 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
                 (substitute* "libr/lang/p/qjs.c"
                   (("JS_IsError \\(ctx, ") "JS_IsError ("))))))))
     (inputs (modify-inputs inputs (delete "zycore" "zydis")))))
+
+(define-public radare2-5.3.1
+  (package
+    (inherit radare2-6.0.4)
+    (name "radare2")
+    (version "5.3.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/radareorg/radare2")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "108ixarvm6vzkqrlfc86cvnm94m2kwl6kcmr914sph2pjhdiwbsm"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:configure-flags #~'("--with-openssl"
+                            "--with-rpath"
+                            "--with-syscapstone"
+                            "--with-sysmagic"
+                            "--with-syszip"
+                            "--with-sysxxhash")
+      #:make-flags #~(list (string-append "CC=" #$(cc-for-target)))
+      #:phases #~(modify-phases %standard-phases
+                   (add-before 'configure 'mklibdir
+                     (lambda _ (mkdir-p (string-append #$output "/lib")))))
+      #:tests? #f))                     ;tests require git and network access
+    (native-inputs (list pkg-config))
+    (inputs (list capstone libuv openssl zip))))
 
 (define-public zziplib-0.13.62
   (package
