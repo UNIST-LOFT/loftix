@@ -300,6 +300,7 @@ SPDX-License-Identifier = 'GPL-2.0-or-later'
 
 [[annotations]]
 path = [ '**/README.md',
+         'bugs/cve/2019/11411/700938.js',
          'bugs/cve/2023/50246/heap-buffer-overflow.json',
          'bugs/cve/2024/53427/3196.json' ]
 SPDX-FileCopyrightText = 'None'
