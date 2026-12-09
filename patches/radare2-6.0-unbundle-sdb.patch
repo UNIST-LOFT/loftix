@@ -1,0 +1,283 @@
+Use guix-provided sdb instead of a meson subproject.
+
+SPDX-FileCopyrightText: 2025 bdunahu
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 Sergi Alvarez
+SPDX-License-Identifier: LGPL-3.0-or-later
+
+diff --git a/libr/anal/d/meson.build b/libr/anal/d/meson.build
+index bc4b7ccf22..cd1af6e84b 100644
+--- a/libr/anal/d/meson.build
++++ b/libr/anal/d/meson.build
+@@ -117,7 +117,7 @@ if host_machine.system() != 'uefi'
+     output: fcnsign_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: host_machine.system() == 'uefi' ? [windows_type_file] : [sdb_exe, windows_type_file],
++    depends: [windows_type_file],
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, 'fcnsign')
+diff --git a/libr/asm/d/meson.build b/libr/asm/d/meson.build
+index 44b5356372..ffd8dab323 100644
+--- a/libr/asm/d/meson.build
++++ b/libr/asm/d/meson.build
+@@ -62,7 +62,6 @@ if host_machine.system() != 'uefi'
+     output: opcodes_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, 'opcodes')
+diff --git a/libr/bin/d/dll/meson.build b/libr/bin/d/dll/meson.build
+index 136aa381ac..d6a3ba88f7 100644
+--- a/libr/bin/d/dll/meson.build
++++ b/libr/bin/d/dll/meson.build
+@@ -170,7 +170,6 @@ if host_machine.system() != 'uefi'
+     output: dll_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, join_paths('format', 'dll'))
+diff --git a/libr/bin/d/meson.build b/libr/bin/d/meson.build
+index 0f5e160f02..347654406d 100644
+--- a/libr/bin/d/meson.build
++++ b/libr/bin/d/meson.build
+@@ -27,7 +27,6 @@ if host_machine.system() != 'uefi'
+     output: format_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: format_sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, join_paths('format'))
+diff --git a/libr/fs/d/meson.build b/libr/fs/d/meson.build
+index 808c03666d..d507f58efb 100644
+--- a/libr/fs/d/meson.build
++++ b/libr/fs/d/meson.build
+@@ -21,7 +21,6 @@ if host_machine.system() != 'uefi'
+     output: fs_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, 'fs')
+diff --git a/libr/syscall/d/meson.build b/libr/syscall/d/meson.build
+index 13d7a78db5..5371e0fe2a 100644
+--- a/libr/syscall/d/meson.build
++++ b/libr/syscall/d/meson.build
+@@ -41,7 +41,6 @@ if host_machine.system() != 'uefi'
+     output: syscall_sdb_files,
+     command: [sdb_exe, '-r', '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, 'syscall')
+@@ -49,4 +48,3 @@ if host_machine.system() != 'uefi'
+ else
+   r_syscall_d_sources = []
+ endif
+-
+diff --git a/libr/util/d/meson.build b/libr/util/d/meson.build
+index 9f34b18642..14a08412be 100644
+--- a/libr/util/d/meson.build
++++ b/libr/util/d/meson.build
+@@ -40,7 +40,6 @@ if host_machine.system() != 'uefi'
+     output: charsets_sdb_files,
+     command: [sdb_exe, '-r', meson.current_source_dir()],
+     env: sdb_env,
+-    depends: sdb_exe,
+     build_by_default: true,
+     install: true,
+     install_dir: join_paths(r2_sdb, 'charsets')
+diff --git a/meson.build b/meson.build
+index 52583b29cf..f26be0e41a 100644
+--- a/meson.build
++++ b/meson.build
+@@ -510,22 +510,11 @@ script_files = [
+ ]
+ install_data(script_files, install_dir: r2_scripts)
+
+-libsdb_sp = subproject('sdb')
+-libsdb_static = libsdb_sp.get_variable('libsdb_static')
+-if host_machine.system() == 'uefi'
+-  libsdb_dynamic = libsdb_static
+-else
+-  libsdb_dynamic = libsdb_sp.get_variable('libsdb').get_shared_lib()
+-endif
+-libsdb_includes = libsdb_sp.get_variable('sdb_inc')
+-libsdb_version = libsdb_sp.get_variable('sdb_version')
+-
+-sdb_dep = declare_dependency(
+-  link_whole: libsdb_static,
+-  include_directories: libsdb_includes
+-)
++libsdb_includes = []
++libsdb_version = 'never used'
+
+-sdb_exe = libsdb_sp.get_variable('sdb_exe')
++sdb_dep = dependency('sdb', required: true)
++sdb_exe = find_program('sdb', required: true).full_path()
+
+ if host_machine.system() == 'windows'
+ copyinout = [
+@@ -554,12 +543,7 @@ elif os_name == 'windows'
+     lib_extension = '.dll'
+ endif
+
+-libsdb_install = custom_target('libr2sdb',
+-  input : libsdb_dynamic,
+-  output : 'libsdb' + lib_extension,
+-  command : copyinout,
+-  install : true,
+-  install_dir : get_option('libdir'))
++# We used to install libsdb here, but Guix already provides this.
+
+ sdb_gen_cmd_cgen = [ sdb_exe, '-t', '-C', '-o', '@OUTPUT@', '@INPUT@' ]
+ sdb_gen_cmd = [ sdb_exe, '@OUTPUT@', '==', '@INPUT@' ]
+@@ -575,7 +559,7 @@ spp_files = [
+ spp_inc = [platform_inc, include_directories(join_paths('shlr','spp'))]
+
+ libr2spp = static_library('r2spp', spp_files,
+-  link_with: [ libsdb_static ], # libsdb_static,
++  dependencies: [ sdb_dep ],
+   include_directories: [ libsdb_includes, spp_inc ],
+   c_args: ['-DHAVE_R_UTIL', '-DUSE_R2=1'],
+   implicit_include_directories: false
+diff --git a/libr/anal/class.c b/libr/anal/class.c
+index f1a0366239d1..fc720feecc89 100644
+--- a/libr/anal/class.c
++++ b/libr/anal/class.c
+@@ -75,7 +75,7 @@ R_API void r_anal_class_delete(RAnal *anal, const char *name) {
+ 	r_anal_class_method_delete_class (anal, class_name_sanitized);
+ 	r_anal_class_vtable_delete_class (anal, class_name_sanitized);
+ 
+-	if (!sdb_remove (anal->sdb_classes, key_class (class_name_sanitized), 0)) {
++	if (!sdb_unset (anal->sdb_classes, key_class (class_name_sanitized), 0)) {
+ 		free (class_name_sanitized);
+ 		return;
+ 	}
+@@ -87,14 +87,14 @@ R_API void r_anal_class_delete(RAnal *anal, const char *name) {
+ 	sdb_aforeach (attr_type, attr_type_array) {
+ 		key = key_attr_type_attrs (class_name_sanitized, attr_type);
+ 		char *attr_id_array = sdb_get (anal->sdb_classes_attrs, key, 0);
+-		sdb_remove (anal->sdb_classes_attrs, key, 0);
++		sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 		if (attr_id_array) {
+ 			char *attr_id;
+ 			sdb_aforeach (attr_id, attr_id_array) {
+ 				key = key_attr_content (class_name_sanitized, attr_type, attr_id);
+-				sdb_remove (anal->sdb_classes_attrs, key, 0);
++				sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 				key = key_attr_content_specific (class_name_sanitized, attr_type, attr_id);
+-				sdb_remove (anal->sdb_classes_attrs, key, 0);
++				sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 				sdb_aforeach_next (attr_id);
+ 			}
+ 			free (attr_id_array);
+@@ -103,7 +103,7 @@ R_API void r_anal_class_delete(RAnal *anal, const char *name) {
+ 	}
+ 	free (attr_type_array);
+ 
+-	sdb_remove (anal->sdb_classes_attrs, key_attr_types (class_name_sanitized), 0);
++	sdb_unset (anal->sdb_classes_attrs, key_attr_types (class_name_sanitized), 0);
+ 
+ 	REventClass event = { .name = class_name_sanitized };
+ 	r_event_send (anal->ev, R_EVENT_CLASS_DELETED, &event);
+@@ -140,7 +140,7 @@ static bool rename_key(Sdb *sdb, const char *key_old, const char *key_new) {
+ 	if (!content) {
+ 		return false;
+ 	}
+-	sdb_remove (sdb, key_old, 0);
++	sdb_unset (sdb, key_old, 0);
+ 	sdb_set (sdb, key_new, content, 0);
+ 	free (content);
+ 	return true;
+@@ -304,9 +304,9 @@ static RAnalClassErr r_anal_class_delete_attr_raw(RAnal *anal, const char *class
+ 	const char *attr_type_str = attr_type_id (attr_type);
+ 
+ 	char *key = key_attr_content (class_name, attr_type_str, attr_id);
+-	sdb_remove (anal->sdb_classes_attrs, key, 0);
++	sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 	key = key_attr_content_specific (class_name, attr_type_str, attr_id);
+-	sdb_remove (anal->sdb_classes_attrs, key, 0);
++	sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 
+ 	key = key_attr_type_attrs (class_name, attr_type_str);
+ 	sdb_array_remove (anal->sdb_classes_attrs, key, attr_id, 0);
+@@ -361,7 +361,7 @@ static RAnalClassErr r_anal_class_rename_attr_raw(RAnal *anal, const char *class
+ 	key = key_attr_content (class_name, attr_type_str, attr_id_old);
+ 	char *content = sdb_get (anal->sdb_classes_attrs, key, 0);
+ 	if (content) {
+-		sdb_remove (anal->sdb_classes_attrs, key, 0);
++		sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 		key = key_attr_content (class_name, attr_type_str, attr_id_new);
+ 		sdb_set (anal->sdb_classes_attrs, key, content, 0);
+ 		free (content);
+@@ -370,7 +370,7 @@ static RAnalClassErr r_anal_class_rename_attr_raw(RAnal *anal, const char *class
+ 	key = key_attr_content_specific (class_name, attr_type_str, attr_id_old);
+ 	content = sdb_get (anal->sdb_classes_attrs, key, 0);
+ 	if (content) {
+-		sdb_remove (anal->sdb_classes_attrs, key, 0);
++		sdb_unset (anal->sdb_classes_attrs, key, 0);
+ 		key = key_attr_content_specific (class_name, attr_type_str, attr_id_new);
+ 		sdb_set (anal->sdb_classes_attrs, key, content, 0);
+ 		free (content);
+diff --git a/libr/anal/sign.c b/libr/anal/sign.c
+index 7a7136449442..13c3bce98476 100644
+--- a/libr/anal/sign.c
++++ b/libr/anal/sign.c
+@@ -1262,7 +1262,7 @@ struct ctxDeleteCB {
+ static bool deleteBySpaceCB(void *user, const char *k, const char *v) {
+ 	struct ctxDeleteCB *ctx = (struct ctxDeleteCB *) user;
+ 	if (!strncmp (k, ctx->key, ctx->len)) {
+-		sdb_remove (ctx->anal->sdb_zigns, k, 0);
++		sdb_unset (ctx->anal->sdb_zigns, k, 0);
+ 	}
+ 	return true;
+ }
+@@ -1288,7 +1288,7 @@ R_API bool r_sign_delete(RAnal *a, const char *name) {
+ 		// Remove specific zign
+ 		char *key = space_serialize_key (r_spaces_current (&a->zign_spaces), name);
+ 		if (key) {
+-			retval = sdb_remove (a->sdb_zigns, key, 0);
++			retval = sdb_unset (a->sdb_zigns, key, 0);
+ 			free (key);
+ 		}
+ 	}
+@@ -2149,7 +2149,7 @@ static bool unsetForCB(RSignItem *it, void *user) {
+ 	Sdb *db = (Sdb *)user;
+ 	char *key = item_serialize_key (it);
+ 	if (key) {
+-		sdb_remove (db, key, 0);
++		sdb_unset (db, key, 0);
+ 		free (key);
+ 	}
+ 	it->space = NULL;
+@@ -2172,7 +2172,7 @@ static bool renameForCB(void *user, const char *k, const char *v) {
+ 		char *nv = strdup (v);
+ 		if (nk && nv) {
+ 			// must remove before set, must alloc new nk and nv before hand
+-			sdb_remove (db, k, 0);
++			sdb_unset (db, k, 0);
+ 			sdb_set (db, nk, nv, 0);
+ 		}
+ 		free (nv);
+diff --git a/libr/core/panels.c b/libr/core/panels.c
+index f1c6fc6dc523..9cb60997a2fa 100644
+--- a/libr/core/panels.c
++++ b/libr/core/panels.c
+@@ -4199,7 +4199,7 @@ static void __delete_modal(RCore *core, RModal *modal, Sdb *menu_db) {
+ 	int i = 0;
+ 	ls_foreach (l, iter, kv) {
+ 		if (i++ == modal->idx) {
+-			sdb_remove (menu_db, sdbkv_key (kv), 0);
++			sdb_unset (menu_db, sdbkv_key (kv), 0);
+ 		}
+ 	}
+ }

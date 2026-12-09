@@ -9,6 +9,7 @@
 ;;; SPDX-FileCopyrightText: 2016 Tobias Geerinckx-Rice
 ;;; SPDX-FileCopyrightText: 2017-2019 Marius Bakke
 ;;; SPDX-FileCopyrightText: 2024-2026 Nguyễn Gia Phong
+;;; SPDX-FileCopyrightText: 2025 bdunahu
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 
 (define-module (loftix bugs)
@@ -21,6 +22,7 @@
   #:use-module (gnu packages compiler-tools)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages ebook)
+  #:use-module (gnu packages engineering)
   #:use-module (gnu packages fontutils)
   #:use-module (gnu packages image)
   #:use-module (gnu packages javascript)
@@ -696,6 +698,46 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
     ;; Tests are failing on newer Ghostscript versions
     (native-inputs '())
     (arguments '(#:tests? #f))))
+
+(define-public radare2-6.0.4
+  (package
+    (inherit radare2)
+    (name "radare2")
+    (version "6.0.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/radareorg/radare2")
+             (commit version)))
+       (file-name (git-file-name name version))
+       (sha256 (base32 "177p529f8bk7ggxk0jb88aa6nfyay9gjnjgl1q1dgv7ny1044k07"))
+       (patches
+        (search-patches "patches/radare2-6.0-unbundle-sdb.patch"
+                        "patches/radare2-6.0-unbundle-qjs.patch"))))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:configure-flags _)
+        #~'("-Duse_libuv=true"
+            "-Duse_ssl=true"
+            "-Duse_sys_capstone=true"
+            "-Duse_sys_lz4=true"
+            "-Duse_sys_magic=true"
+            "-Duse_sys_openssl=true"
+            "-Duse_sys_xxhash=true"
+            "-Duse_sys_zip=true"
+            "-Duse_sys_zlib=true"))
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-after 'unpack 'patch-compat
+              (lambda _
+                (substitute* '("libr/anal/class.c"
+                               "libr/anal/sign.c"
+                               "libr/core/panels.c")
+                  (("sdb_remove") "sdb_unset"))
+                (substitute* "libr/lang/p/qjs.c"
+                  (("JS_IsError \\(ctx, ") "JS_IsError ("))))))))
+    (inputs (modify-inputs inputs (delete "zycore" "zydis")))))
 
 (define-public zziplib-0.13.62
   (package
