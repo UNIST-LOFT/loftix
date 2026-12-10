@@ -294,6 +294,26 @@
 (define-public ffmpeg-with-asan-4.2-dev-0.6dc1da416e14
   (arvo-with-asan ffmpeg-4.2-dev-0.6dc1da416e14))
 
+;; CVE-2019-11338's ARVO reproducer is the HEVC decoder fuzzer; the PoC is a
+;; raw decoder payload with the fuzzer's 1024-byte trailing parameter block
+;; and has no container, so the `ffmpeg -f hevc` CLI cannot drive it.
+(define-public ffmpeg-arvo-fuzz-4.2-dev-0.6dc1da416e14
+  (ffmpeg-at-source
+   (ffmpeg-source "4.2-dev-0.6dc1da416e14"
+                  "6dc1da416e14ede6cf8018183f86aeec5cfae86b"
+                  "1zw584ifdg9fvk059ig5v0kskc3gm8szys8gmdynv6y0wbaxnxjb")
+   "4.2-dev-0.6dc1da416e14"
+   '("--enable-decoder=hevc" "--enable-parser=hevc")
+   #:harnesses
+   '(("ffmpeg_AV_CODEC_ID_HEVC_fuzzer" "tools/target_dec_fuzzer.c"
+      "-DFFMPEG_DECODER=hevc"))))
+
+(define-public ffmpeg-arvo-fuzz-static-4.2-dev-0.6dc1da416e14
+  (package (inherit ffmpeg-arvo-fuzz-4.2-dev-0.6dc1da416e14)
+           (name "ffmpeg-arvo-fuzz-static")))
+(define-public ffmpeg-arvo-fuzz-with-asan-4.2-dev-0.6dc1da416e14
+  (arvo-with-asan ffmpeg-arvo-fuzz-4.2-dev-0.6dc1da416e14))
+
 (define-public ffmpeg-4.4-dev-0.a406dde1d21b
   (ffmpeg-at-source
    (ffmpeg-source "4.4-dev-0.a406dde1d21b"
@@ -301,12 +321,37 @@
                   "0i043r6f80gdi8vll6p4ybfi1lnjq824dwkvv96h363kd14jk6d5")
    "4.4-dev-0.a406dde1d21b"
    (append %ffmpeg-null-output
-           '("--enable-demuxer=exr_pipe" "--enable-decoder=exr"))))
+           ;; FFmpeg derives component names from the ff_<name>_demuxer
+           ;; externs in libavformat/allformats.c, so the image pipe
+           ;; demuxer is "image_exr_pipe"; "exr_pipe" is silently ignored.
+           '("--enable-demuxer=image_exr_pipe" "--enable-decoder=exr"))))
 
 (define-public ffmpeg-static-4.4-dev-0.a406dde1d21b
   (arvo-non-pie-static ffmpeg-4.4-dev-0.a406dde1d21b))
 (define-public ffmpeg-with-asan-4.4-dev-0.a406dde1d21b
   (arvo-with-asan ffmpeg-4.4-dev-0.a406dde1d21b))
+
+;; CVE-2020-35965's ARVO reproducer is the EXR decoder fuzzer; the CLI now
+;; reaches exr_pipe but decodes it without fault, so keep a harness variant
+;; that calls the decoder the way OSS-Fuzz did.
+(define-public ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b
+  (ffmpeg-at-source
+   (ffmpeg-source "4.4-dev-0.a406dde1d21b"
+                  "a406dde1d21b9f253f996e94a2fd2045898f9c37"
+                  "0i043r6f80gdi8vll6p4ybfi1lnjq824dwkvv96h363kd14jk6d5")
+   "4.4-dev-0.a406dde1d21b"
+   ;; target_dec_fuzzer.c registers every decoder's codec_list entry, and the
+   ;; EXR decoder references ff_mjpeg_decoder, so mjpeg must be built too.
+   '("--enable-decoder=exr,mjpeg")
+   #:harnesses
+   '(("ffmpeg_AV_CODEC_ID_EXR_fuzzer" "tools/target_dec_fuzzer.c"
+      "-DFFMPEG_DECODER=exr"))))
+
+(define-public ffmpeg-arvo-fuzz-static-4.4-dev-0.a406dde1d21b
+  (package (inherit ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b)
+           (name "ffmpeg-arvo-fuzz-static")))
+(define-public ffmpeg-arvo-fuzz-with-asan-4.4-dev-0.a406dde1d21b
+  (arvo-with-asan ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b))
 
 (define-public ffmpeg-6.1-dev-0.e8a63b4763bf
   (ffmpeg-at-source %ffmpeg-jpegxl-source "6.1-dev-0.e8a63b4763bf"

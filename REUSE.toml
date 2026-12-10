@@ -475,3 +475,13 @@ SPDX-License-Identifier = 'CC0-1.0'
 path = 'bugs/cve/2021/38592/arvo-42496153.wasm'
 SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42496153)'
 SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/11338/arvo-42474256.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42474256)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/35965/arvo-42488351.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42488351)'
+SPDX-License-Identifier = 'CC0-1.0'

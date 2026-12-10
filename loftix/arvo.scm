@@ -215,6 +215,9 @@ int main(int argc, char **argv) {
      (("CVE-2017-9996" "3.4-dev-0.3624d45ddbe9" "asan")
       ("ffmpeg_AV_CODEC_ID_CDXL_fuzzer" "~a"
        "cve/2017/9996/arvo-42474183.bin"))
+     (("CVE-2019-11338" "4.2-dev-0.6dc1da416e14" "asan")
+      ("ffmpeg_AV_CODEC_ID_HEVC_fuzzer" "~a"
+       "cve/2019/11338/arvo-42474256.bin"))
      (("CVE-2019-11339" "4.1-dev-0.844ff494696e" "asan")
       ("ffmpeg_AV_CODEC_ID_MPEG4_fuzzer" "~a"
        "cve/2019/11339/arvo-42473419.bin"))
@@ -224,6 +227,9 @@ int main(int argc, char **argv) {
      (("CVE-2020-35964" "4.4-dev-0.6bdfea8d4b36" "asan")
       ("ffmpeg_dem_VIVIDAS_fuzzer" "~a"
        "cve/2020/35964/arvo-42488451.bin"))
+     (("CVE-2020-35965" "4.4-dev-0.a406dde1d21b" "asan")
+      ("ffmpeg_AV_CODEC_ID_EXR_fuzzer" "~a"
+       "cve/2020/35965/arvo-42488351.bin"))
      (("CVE-2023-46407" "6.1-dev-0.e8a63b4763bf" "asan")
       ("ffmpeg_IO_DEMUXER_fuzzer" "~a"
        "cve/2023/46407/arvo-42528991.bin"))
