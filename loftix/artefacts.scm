@@ -15,7 +15,7 @@
   #:use-module (loftix synthesis)
   #:export (taosctha))
 
-(define %poc-timeout 30)                ;seconds
+(define %poc-timeout 180)               ;seconds
 
 (define (taosctha bug-id buggy-package)
   (let* ((poc (cadr (search-bug %buggy-packages bug-id)))
