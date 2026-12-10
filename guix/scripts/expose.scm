@@ -14,10 +14,12 @@
   #:use-module (srfi srfi-1)
   #:use-module (srfi srfi-26)
   #:use-module (srfi srfi-37)
+  #:use-module ((loftix arvo) #:select (%arvo-buggy-packages))
   #:export (%buggy-packages buggy-package guix-expose search-bug))
 
 (define %buggy-packages
-  `(("audiofile-unpatched"
+  (append
+   `(("audiofile-unpatched"
      (("CVE-2017-6827" "0.3.6")
       ("sfinfo" "~a"
        "cve/2017/6827/heapoverflow.wav"))
@@ -229,7 +231,8 @@
      (("CVE-2017-5980" "0.13.62")
       ("unzzipcat-mem" "~a" "cve/2017/5980/null-deref.zip"))
      (("CVE-2017-5981" "0.13.62")
-      ("unzzipcat-seeko" "~a" "cve/2017/5981/fail-assert.zip")))))
+      ("unzzipcat-seeko" "~a" "cve/2017/5981/fail-assert.zip"))))
+   %arvo-buggy-packages))
 
 (define (show-help)
   (display "Usage: guix expose BUG
