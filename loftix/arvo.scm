@@ -187,7 +187,135 @@ int main(int argc, char **argv) {
 }
 ")
 
-;; Registered ARVO CVEs in the exact format expected by (guix scripts expose).
-;; Append project entries here as Phase 4 completes each CVE.
+;; ARVO reproducers verified by docs/scripts/04_verify_elf_and_qasan.py:
+;; ELF invariants + BinRadar QASan + Taosc QASan + fault frame in the
+;; ARVO crash report. PoCs live under bugs/cve/<year>/<number>/.
 (define %arvo-buggy-packages
-  '())
+  '(
+    ("c-blosc2-arvo-fuzz"
+     (("CVE-2020-29367" "0-0.d9a951facac6" "asan")
+      ("compress_fuzzer" "~a"
+       "cve/2020/29367/arvo-42488251.bin"))
+    )
+    ("curl-arvo-fuzz"
+     (("CVE-2018-1000122" "7.58.0" "asan")
+      ("curl_fuzzer_rtsp" "~a"
+       "cve/2018/1000122/arvo-42530888.bin"))
+     (("CVE-2018-1000301" "7.59.0-0.7750b14be12a" "asan")
+      ("curl_fuzzer_rtsp" "~a"
+       "cve/2018/1000301/arvo-42537800.bin"))
+    )
+    ("ffmpeg-arvo-fuzz"
+     (("CVE-2017-9994" "3.4-dev-0.3624d45ddbe9" "asan")
+      ("ffmpeg_AV_CODEC_ID_WEBP_fuzzer" "~a"
+       "cve/2017/9994/arvo-42474806.bin"))
+     (("CVE-2017-9995" "3.4-dev-0.3624d45ddbe9" "asan")
+      ("ffmpeg_AV_CODEC_ID_SCPR_fuzzer" "~a"
+       "cve/2017/9995/arvo-42475294.bin"))
+     (("CVE-2017-9996" "3.4-dev-0.3624d45ddbe9" "asan")
+      ("ffmpeg_AV_CODEC_ID_CDXL_fuzzer" "~a"
+       "cve/2017/9996/arvo-42474183.bin"))
+     (("CVE-2019-11339" "4.1-dev-0.844ff494696e" "asan")
+      ("ffmpeg_AV_CODEC_ID_MPEG4_fuzzer" "~a"
+       "cve/2019/11339/arvo-42473419.bin"))
+     (("CVE-2019-17542" "4.2-dev-0.dd357d76e5fa" "asan")
+      ("ffmpeg_AV_CODEC_ID_VQA_fuzzer" "~a"
+       "cve/2019/17542/arvo-42476560.bin"))
+     (("CVE-2020-35964" "4.4-dev-0.6bdfea8d4b36" "asan")
+      ("ffmpeg_dem_VIVIDAS_fuzzer" "~a"
+       "cve/2020/35964/arvo-42488451.bin"))
+     (("CVE-2023-46407" "6.1-dev-0.e8a63b4763bf" "asan")
+      ("ffmpeg_IO_DEMUXER_fuzzer" "~a"
+       "cve/2023/46407/arvo-42528991.bin"))
+     (("CVE-2024-22860" "6.1-dev-0.e8a63b4763bf" "asan")
+      ("ffmpeg_dem_JPEGXL_ANIM_fuzzer" "~a"
+       "cve/2024/22860/arvo-42527734.bin"))
+    )
+    ("ffmpeg"
+     (("CVE-2024-22862" "6.1-dev-0.e8a63b4763bf" "asan")
+      ("ffmpeg" "-nostdin -i ~a -f null -"
+       "cve/2024/22862/arvo-42527871.bin"))
+     (("CVE-2024-31581" "6.1-dev-0.f00222e81f7d" "asan")
+      ("ffmpeg" "-nostdin -i ~a -f null -"
+       "cve/2024/31581/arvo-42528415.bin"))
+    )
+    ("gpac"
+     (("CVE-2021-31255" "1.0.1-0.d443c0a7b34b" "asan")
+      ("MP4Box" "-info ~a"
+       "cve/2021/31255/arvo-42494318.mp4"))
+     (("CVE-2021-40569" "1.0.1-0.d443c0a7b34b" "asan")
+      ("MP4Box" "-info ~a"
+       "cve/2021/40569/arvo-42494317.mp4"))
+     (("CVE-2023-0358" "2.2.0" "asan")
+      ("MP4Box" "-info ~a"
+       "cve/2023/0358/arvo-42518828.mp4"))
+    )
+    ("imagemagick"
+     (("CVE-2019-15140" "7.0.8-42" "asan")
+      ("magick" "-limit memory 1000000000 -limit map 500000000 -limit width 2048 -limit height 2048 -limit list-length 32 MAT:~a MAT:/dev/null"
+       "cve/2019/15140/arvo-42474040.mat"))
+     (("CVE-2019-17541" "7.0.8-54" "asan")
+      ("magick" "-limit memory 1000000000 -limit map 500000000 -limit width 2048 -limit height 2048 -limit list-length 16 JNX:~a null:"
+       "cve/2019/17541/arvo-42476458.jnx"))
+     (("CVE-2019-17547" "7.0.8-61-0.492b1e98b1d9" "asan")
+      ("magick" "-limit memory 1000000000 -limit map 500000000 -limit width 2048 -limit height 2048 -limit list-length 16 MVG:~a MVG:/dev/null"
+       "cve/2019/17547/arvo-42477247.mvg"))
+     (("CVE-2020-13902" "7.0.10-19" "asan")
+      ("magick" "-limit memory 1000000000 -limit map 500000000 -limit width 2048 -limit height 2048 -limit list-length 16 TIFF:~a TIFF:/dev/null"
+       "cve/2020/13902/arvo-42482117.tif"))
+    )
+    ("leptonica-arvo-fuzz"
+     (("CVE-2020-36278" "1.79.0-0.56315e1081ef" "asan")
+      ("ccbord_fuzzer" "~a"
+       "cve/2020/36278/arvo-42484909.bin"))
+     (("CVE-2020-36281" "1.79.0-0.695ff35cab05" "asan")
+      ("colorquant_fuzzer" "~a"
+       "cve/2020/36281/arvo-42483473.bin"))
+    )
+    ("libarchive"
+     (("CVE-2020-9308" "3.4.1" "asan")
+      ("bsdtar" "-xOf ~a"
+       "cve/2020/9308/arvo-42481604.bin"))
+    )
+    ("libredwg"
+     (("CVE-2023-36272" "0.12.5-0.5363f2eaaa83" "asan")
+      ("dxf2dwg" "-y -o /tmp/arvo-42522842.dwg ~a"
+       "cve/2023/36272/arvo-42522842.dxf"))
+    )
+    ("mupdf"
+     (("CVE-2018-1000039" "1.12.0-0.80b591850303" "asan")
+      ("mutool" "draw -F png -o /dev/null ~a"
+       "cve/2018/1000039/arvo-42519882.pdf"))
+    )
+    ("opensc-arvo-fuzz"
+     (("CVE-2019-15945" "0.19.0-0.b0241eefa1b4" "asan")
+      ("opensc-fuzz-asn1-print" "~a"
+       "cve/2019/15945/arvo-42477333.bin"))
+     (("CVE-2019-15946" "0.19.0-0.b0241eefa1b4" "asan")
+      ("opensc-fuzz-asn1-sig-value" "~a"
+       "cve/2019/15946/arvo-42477340.bin"))
+     (("CVE-2019-20792" "0.19.0-0.8fea658fe9b5" "asan")
+      ("opensc-fuzz-pkcs15-reader" "~a"
+       "cve/2019/20792/arvo-42480215.bin"))
+     (("CVE-2020-26570" "0.20.0-0.ee1c8073c2ec" "asan")
+      ("opensc-fuzz-pkcs15-reader" "~a"
+       "cve/2020/26570/arvo-42485889.bin"))
+     (("CVE-2021-34193" "0.21.0" "asan")
+      ("opensc-fuzz-pkcs15-reader" "~a"
+       "cve/2021/34193/arvo-42492330.bin"))
+     (("CVE-2021-42778" "0.21.0" "asan")
+      ("opensc-fuzz-pkcs15-reader" "~a"
+       "cve/2021/42778/arvo-42490187.bin"))
+     (("CVE-2021-42779" "0.21.0" "asan")
+      ("opensc-fuzz-pkcs15-reader" "~a"
+       "cve/2021/42779/arvo-42490918.bin"))
+     (("CVE-2024-1454" "0.24.0" "asan")
+      ("opensc-fuzz-pkcs15init" "~a"
+       "cve/2024/1454/arvo-42530963.bin"))
+    )
+    ("wasm3"
+     (("CVE-2021-38592" "0.5.0" "asan")
+      ("wasm3" "--stack-size 128 --func fib ~a 10"
+       "cve/2021/38592/arvo-42496153.wasm"))
+    )
+   ))

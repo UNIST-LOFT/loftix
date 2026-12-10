@@ -305,3 +305,173 @@ path = [ '**/README.md',
          'bugs/cve/2024/53427/3196.json' ]
 SPDX-FileCopyrightText = 'None'
 SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/29367/arvo-42488251.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42488251)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2018/1000122/arvo-42530888.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42530888)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2018/1000301/arvo-42537800.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42537800)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2017/9994/arvo-42474806.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42474806)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2017/9995/arvo-42475294.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42475294)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2017/9996/arvo-42474183.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42474183)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/11339/arvo-42473419.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42473419)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/17542/arvo-42476560.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42476560)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/35964/arvo-42488451.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42488451)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2023/46407/arvo-42528991.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42528991)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/22860/arvo-42527734.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42527734)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/22862/arvo-42527871.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42527871)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/31581/arvo-42528415.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42528415)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/31255/arvo-42494318.mp4'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42494318)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/40569/arvo-42494317.mp4'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42494317)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2023/0358/arvo-42518828.mp4'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42518828)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/15140/arvo-42474040.mat'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42474040)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/17541/arvo-42476458.jnx'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42476458)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/17547/arvo-42477247.mvg'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42477247)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/13902/arvo-42482117.tif'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42482117)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/36278/arvo-42484909.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42484909)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/36281/arvo-42483473.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42483473)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/9308/arvo-42481604.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42481604)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2023/36272/arvo-42522842.dxf'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42522842)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2018/1000039/arvo-42519882.pdf'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42519882)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/15945/arvo-42477333.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42477333)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/15946/arvo-42477340.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42477340)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2019/20792/arvo-42480215.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42480215)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2020/26570/arvo-42485889.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42485889)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/34193/arvo-42492330.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42492330)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/42778/arvo-42490187.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42490187)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/42779/arvo-42490918.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42490918)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/1454/arvo-42530963.bin'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42530963)'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2021/38592/arvo-42496153.wasm'
+SPDX-FileCopyrightText = 'OSS-Fuzz / ARVO (issue 42496153)'
+SPDX-License-Identifier = 'CC0-1.0'
