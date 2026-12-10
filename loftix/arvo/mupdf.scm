@@ -39,8 +39,6 @@
               (string-append "CC=" #$(cc-for-target))
               "build=debug"
               "shared=no"
-              (string-append "XCFLAGS=" #$%arvo-cflags)
-              (string-append "XLDFLAGS=" #$%arvo-ldflags)
               "HAVE_GLUT=no" "HAVE_X11=no" "HAVE_CURL=no"
               "USE_SYSTEM_FREETYPE=yes"
               "USE_SYSTEM_JBIG2DEC=yes"

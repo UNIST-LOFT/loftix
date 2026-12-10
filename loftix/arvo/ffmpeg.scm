@@ -19,7 +19,8 @@
   (arvo-git-origin "ffmpeg" version "https://github.com/FFmpeg/FFmpeg.git"
                    commit checksum))
 
-(define* (ffmpeg-at-source source version components #:key (harnesses '()))
+(define* (ffmpeg-at-source source version components
+                           #:key (harnesses '()) (enable-cbs-jpeg? #f))
   ;; Each harness entry is (binary in-tree-source compile-defines...).
   (package
     (inherit ffmpeg)
@@ -42,9 +43,6 @@
                     "--disable-network" "--disable-asm" "--disable-pic"
                     "--disable-avdevice" "--disable-postproc"
                     "--enable-zlib" "--optflags=-O2")
-                  (list (string-append "--extra-cflags=" #$%arvo-cflags
-                                       " -std=gnu11")
-                        (string-append "--extra-ldflags=" #$%arvo-ldflags))
                   '#$components
                   '#$(if (null? harnesses) '() '("--disable-programs"))))
        ((#:phases phases #~%standard-phases)
@@ -103,6 +101,11 @@
                            (string-append "--prefix="
                                           (assoc-ref outputs "out"))
                            (string-append "--cc=" #$(cc-for-target))
+                           (string-append "--extra-cflags="
+                                          (or (getenv "CFLAGS") "")
+                                          " -std=gnu11")
+                           (string-append "--extra-ldflags="
+                                          (or (getenv "LDFLAGS") ""))
                            (filter supported?
                                    (map native-flag configure-flags))))))
               (add-after 'configure 'select-decoder-registration
@@ -116,7 +119,17 @@
                                 harnesses)
                     (substitute* "config.h"
                       (("#define CONFIG_OSSFUZZ 0")
-                       "#define CONFIG_OSSFUZZ 1")))))
+                       "#define CONFIG_OSSFUZZ 1")))
+                  ;; In 4.3-dev, trace_headers_bsf only selects cbs, while
+                  ;; cbs_jpeg (needed for CVE-2020-12284) is an internal
+                  ;; CONFIG_EXTRA subsystem otherwise only pulled in by VAAPI.
+                  (when #$enable-cbs-jpeg?
+                    (substitute* "config.h"
+                      (("#define CONFIG_CBS_JPEG 0")
+                       "#define CONFIG_CBS_JPEG 1"))
+                    (substitute* "ffbuild/config.mak"
+                      (("!CONFIG_CBS_JPEG=yes")
+                       "CONFIG_CBS_JPEG=yes")))))
               (add-after 'build 'build-arvo-harnesses
                 (lambda _
                   (unless (null? '#$harnesses)
@@ -210,6 +223,7 @@
                   "9f7b2b37e3c6a1844cf1536bccf6123720fb30e6"
                   "1pcjg1g2gkiqj41iqa02j7przkkq1k6vlwrpjx30pnh0y9qwsdwc")
    "4.3-dev-0.9f7b2b37e3c6" '("--enable-bsf=trace_headers")
+   #:enable-cbs-jpeg? #t
    #:harnesses
    '(("ffmpeg_BSF_TRACE_HEADERS_fuzzer" "tools/target_bsf_fuzzer.c"
       "-DFFMPEG_BSF=trace_headers"))))

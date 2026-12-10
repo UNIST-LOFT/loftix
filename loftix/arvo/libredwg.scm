@@ -13,12 +13,12 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (loftix arvo)
-  #:export (libredwg-0.12.4
-            libredwg-static-0.12.4
-            libredwg-with-asan-0.12.4
-            libredwg-0.12.5
-            libredwg-static-0.12.5
-            libredwg-with-asan-0.12.5))
+  #:export (libredwg-0.12.4-0.1d691254204d
+            libredwg-static-0.12.4-0.1d691254204d
+            libredwg-with-asan-0.12.4-0.1d691254204d
+            libredwg-0.12.5-0.5363f2eaaa83
+            libredwg-static-0.12.5-0.5363f2eaaa83
+            libredwg-with-asan-0.12.5-0.5363f2eaaa83))
 
 ;;; Vulnerable source commits from docs/work/plans/libredwg_versions.json.
 ;;; Both are checked out with the jsmn submodule, which configure.ac embeds
@@ -30,11 +30,11 @@
 (define %libredwg-0.12.5-commit
   "5363f2eaaa83a7692652a019e475e9259ce49422")
 
-(define* (libredwg-at-commit commit version checksum)
+(define* (libredwg-at-commit commit version tarball-version checksum)
   "Return the LibreDWG revision COMMIT, versioned VERSION.
 The checkout has no .git directory, so build-aux/git-version-gen needs a
-.tarball-version file; it is generated here because the version string is
-embedded in the binaries and must match the Guix package version."
+.tarball-version file; TARBALL-VERSION supplies the autotools-safe version
+string while VERSION matches docs/work/plans/libredwg_versions.json."
   (package
     (inherit libredwg)
     (version version)
@@ -69,10 +69,10 @@ embedded in the binaries and must match the Guix package version."
                   (patch-shebang "build-aux/git-version-gen")
                   (call-with-output-file ".tarball-version"
                     (lambda (port)
-                      (display #$version port)))
+                      (display #$tarball-version port)))
                   (call-with-output-file ".version"
                     (lambda (port)
-                      (display #$version port)))
+                      (display #$tarball-version port)))
                   (invoke "autoreconf" "--install" "--symlink" "-I" "m4")))
               ;; Every variant (bare, -static, -with-asan) must compile under
               ;; GCC 14+; these are source-compatibility flags, not
@@ -81,24 +81,24 @@ embedded in the binaries and must match the Guix package version."
                 #$(arvo-env-phase)))))
        ((#:tests? _ #f) #f)))))
 
-(define-public libredwg-0.12.4
+(define-public libredwg-0.12.4-0.1d691254204d
   (libredwg-at-commit %libredwg-0.12.4-commit
-                      "0.12.4"
+                      "0.12.4-0.1d691254204d" "0.12.4"
                       "0g3vsbib9l9n2g92gqrgn30069nzihxjr7f95ji2ydq971150h66"))
 
-(define-public libredwg-static-0.12.4
-  (arvo-non-pie-static libredwg-0.12.4))
+(define-public libredwg-static-0.12.4-0.1d691254204d
+  (arvo-non-pie-static libredwg-0.12.4-0.1d691254204d))
 
-(define-public libredwg-with-asan-0.12.4
-  (arvo-with-asan libredwg-0.12.4))
+(define-public libredwg-with-asan-0.12.4-0.1d691254204d
+  (arvo-with-asan libredwg-0.12.4-0.1d691254204d))
 
-(define-public libredwg-0.12.5
+(define-public libredwg-0.12.5-0.5363f2eaaa83
   (libredwg-at-commit %libredwg-0.12.5-commit
-                      "0.12.5"
+                      "0.12.5-0.5363f2eaaa83" "0.12.5"
                       "035hhhi80bpmqllklhcak53qm4vxqy3k1vykrp37l4fvyq5dsx53"))
 
-(define-public libredwg-static-0.12.5
-  (arvo-non-pie-static libredwg-0.12.5))
+(define-public libredwg-static-0.12.5-0.5363f2eaaa83
+  (arvo-non-pie-static libredwg-0.12.5-0.5363f2eaaa83))
 
-(define-public libredwg-with-asan-0.12.5
-  (arvo-with-asan libredwg-0.12.5))
+(define-public libredwg-with-asan-0.12.5-0.5363f2eaaa83
+  (arvo-with-asan libredwg-0.12.5-0.5363f2eaaa83))

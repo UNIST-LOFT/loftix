@@ -32,7 +32,7 @@
           #~(list "-DBUILD_STATIC=ON" "-DBUILD_SHARED=OFF"
                   "-DBUILD_TESTS=OFF" "-DBUILD_FUZZERS=OFF"
                   "-DBUILD_BENCHMARKS=OFF" "-DBUILD_EXAMPLES=OFF"
-                  "-DBUILD_PLUGINS=OFF"
+                  "-DBUILD_PLUGINS=ON"
                   "-DDEACTIVATE_AVX2=ON" "-DDEACTIVATE_AVX512=ON"
                   "-DPREFER_EXTERNAL_LZ4=ON" "-DPREFER_EXTERNAL_ZLIB=ON"
                   "-DPREFER_EXTERNAL_ZSTD=ON"

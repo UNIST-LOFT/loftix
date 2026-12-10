@@ -16,21 +16,21 @@
   #:export (imagemagick-7.0.8-61-0.492b1e98b1d9
             imagemagick-static-7.0.8-61-0.492b1e98b1d9
             imagemagick-with-asan-7.0.8-61-0.492b1e98b1d9
-            imagemagick-7.0.10-19-3701970c6008
-            imagemagick-static-7.0.10-19-3701970c6008
-            imagemagick-with-asan-7.0.10-19-3701970c6008
-            imagemagick-7.0.8-42-65db9c374c43
-            imagemagick-static-7.0.8-42-65db9c374c43
-            imagemagick-with-asan-7.0.8-42-65db9c374c43
-            imagemagick-7.0.8-54-6257cac254f7
-            imagemagick-static-7.0.8-54-6257cac254f7
-            imagemagick-with-asan-7.0.8-54-6257cac254f7
-            imagemagick-7.0.8-31-d5a81930c069
-            imagemagick-static-7.0.8-31-d5a81930c069
-            imagemagick-with-asan-7.0.8-31-d5a81930c069
-            imagemagick-arvo-fuzz-7.0.8-31-d5a81930c069
-            imagemagick-arvo-fuzz-static-7.0.8-31-d5a81930c069
-            imagemagick-arvo-fuzz-with-asan-7.0.8-31-d5a81930c069))
+            imagemagick-7.0.10-19
+            imagemagick-static-7.0.10-19
+            imagemagick-with-asan-7.0.10-19
+            imagemagick-7.0.8-42
+            imagemagick-static-7.0.8-42
+            imagemagick-with-asan-7.0.8-42
+            imagemagick-7.0.8-54
+            imagemagick-static-7.0.8-54
+            imagemagick-with-asan-7.0.8-54
+            imagemagick-7.0.8-31
+            imagemagick-static-7.0.8-31
+            imagemagick-with-asan-7.0.8-31
+            imagemagick-arvo-fuzz-7.0.8-31
+            imagemagick-arvo-fuzz-static-7.0.8-31
+            imagemagick-arvo-fuzz-with-asan-7.0.8-31))
 
 ;;; The vulnerable revisions are ImageMagick 7 snapshots (docs/work/plans/
 ;;; imagemagick_versions.json).  Guix only packages the 6.9 series, so the
@@ -103,41 +103,41 @@
 (define-public imagemagick-with-asan-7.0.8-61-0.492b1e98b1d9
   (arvo-with-asan imagemagick-7.0.8-61-0.492b1e98b1d9))
 
-(define-public imagemagick-7.0.10-19-3701970c6008
+(define-public imagemagick-7.0.10-19
   (imagemagick-at-commit "114ea3e5574215e6f1d2761d719d71619efd1793"
-                         "7.0.10-19-3701970c6008"
+                         "7.0.10-19"
                          "12ilfdbxllkaa3bs9z86d2nkklqz5c0l57kqj91l2ixjlvra64w0"))
 
-(define-public imagemagick-static-7.0.10-19-3701970c6008
-  (arvo-non-pie-static imagemagick-7.0.10-19-3701970c6008
+(define-public imagemagick-static-7.0.10-19
+  (arvo-non-pie-static imagemagick-7.0.10-19
                        #:static-flags '()))
 
-(define-public imagemagick-with-asan-7.0.10-19-3701970c6008
-  (arvo-with-asan imagemagick-7.0.10-19-3701970c6008))
+(define-public imagemagick-with-asan-7.0.10-19
+  (arvo-with-asan imagemagick-7.0.10-19))
 
-(define-public imagemagick-7.0.8-42-65db9c374c43
+(define-public imagemagick-7.0.8-42
   (imagemagick-at-commit "9a529b2171ab1d64748c3385b0c2c4702808983d"
-                         "7.0.8-42-65db9c374c43"
+                         "7.0.8-42"
                          "0dm6vk14z3afgjf9xkw1p39idqp5dca6b2m6an7znzc4g1jg872w"))
 
-(define-public imagemagick-static-7.0.8-42-65db9c374c43
-  (arvo-non-pie-static imagemagick-7.0.8-42-65db9c374c43
+(define-public imagemagick-static-7.0.8-42
+  (arvo-non-pie-static imagemagick-7.0.8-42
                        #:static-flags '()))
 
-(define-public imagemagick-with-asan-7.0.8-42-65db9c374c43
-  (arvo-with-asan imagemagick-7.0.8-42-65db9c374c43))
+(define-public imagemagick-with-asan-7.0.8-42
+  (arvo-with-asan imagemagick-7.0.8-42))
 
-(define-public imagemagick-7.0.8-54-6257cac254f7
+(define-public imagemagick-7.0.8-54
   (imagemagick-at-commit "08af6505d26238d234b8ddf555f886301a3e7f76"
-                         "7.0.8-54-6257cac254f7"
+                         "7.0.8-54"
                          "1npgp3m5zlwcswykmbkbvgsrp4npvry0848p6hxb760navkmypik"))
 
-(define-public imagemagick-static-7.0.8-54-6257cac254f7
-  (arvo-non-pie-static imagemagick-7.0.8-54-6257cac254f7
+(define-public imagemagick-static-7.0.8-54
+  (arvo-non-pie-static imagemagick-7.0.8-54
                        #:static-flags '()))
 
-(define-public imagemagick-with-asan-7.0.8-54-6257cac254f7
-  (arvo-with-asan imagemagick-7.0.8-54-6257cac254f7))
+(define-public imagemagick-with-asan-7.0.8-54
+  (arvo-with-asan imagemagick-7.0.8-54))
 
 ;;; CVE-2019-10714 (group 7.0.8-31) comes from the OSS-Fuzz "label" encoder
 ;;; fuzzer, which passes the input straight to ReadImage("label:...").
@@ -146,7 +146,8 @@
 ;;; while the binary stays libstdc++-free.
 
 (define %imagemagick-label-harness-c
-  "#include <stdint.h>
+  "#define _GNU_SOURCE
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -184,20 +185,20 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 }
 ")
 
-(define-public imagemagick-7.0.8-31-d5a81930c069
+(define-public imagemagick-7.0.8-31
   (imagemagick-at-commit "c0ce8818e1263b42a64d837600204c559debf06c"
-                         "7.0.8-31-d5a81930c069"
+                         "7.0.8-31"
                          "0sk07g0nkp9xc79gq8y38x1xch6d0spsfmq7w0m58y35hjjhi58m"))
 
-(define-public imagemagick-static-7.0.8-31-d5a81930c069
-  (arvo-non-pie-static imagemagick-7.0.8-31-d5a81930c069
+(define-public imagemagick-static-7.0.8-31
+  (arvo-non-pie-static imagemagick-7.0.8-31
                        #:static-flags '()))
 
-(define-public imagemagick-with-asan-7.0.8-31-d5a81930c069
-  (arvo-with-asan imagemagick-7.0.8-31-d5a81930c069))
+(define-public imagemagick-with-asan-7.0.8-31
+  (arvo-with-asan imagemagick-7.0.8-31))
 
 (define* (imagemagick-arvo-fuzz-package base #:key name)
-  "Add the pure-C label harness to the installed BASE."
+  "Add the pure-C label harness directly to BASE's installed static libraries."
   (package
     (inherit base)
     (name name)
@@ -206,30 +207,29 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
        ((#:phases phases #~%standard-phases)
         #~(modify-phases #$phases
             (add-after 'install 'build-arvo-harness
-              (lambda* (#:key inputs native-inputs #:allow-other-keys)
+              (lambda* (#:key outputs #:allow-other-keys)
                 (use-modules (ice-9 popen)
-                             (ice-9 rdelim))
-                (let* ((bin (string-append #$output "/bin"))
-                       (magick (assoc-ref inputs "imagemagick-static"))
+                             (ice-9 rdelim)
+                             (srfi srfi-13))
+                (let* ((out (assoc-ref outputs "out"))
+                       (bin (string-append out "/bin"))
                        (pkg-config (which "pkg-config"))
-                       (cc (which "gcc"))
-                       ;; `invoke' writes to the process's own stdout, not
-                       ;; Guile's current output port, so capture the flags
-                       ;; through a pipe instead.
-                       (pc-flags (lambda (flag)
-                                   (setenv "PKG_CONFIG_PATH"
-                                           (string-append magick
-                                                          "/lib/pkgconfig"))
-                                   (let ((port (open-pipe* OPEN_READ
-                                                           pkg-config flag
-                                                           "--static"
-                                                           "MagickWand")))
-                                     (let ((flags (string-trim-both
-                                                   (read-delimited "" port))))
-                                       (when (not (zero? (close-pipe port)))
-                                         (error "pkg-config failed"
-                                                flag "MagickWand"))
-                                       flags)))))
+                       (cc #$(cc-for-target))
+                       (pc-flags
+                        (lambda (flag)
+                          (setenv "PKG_CONFIG_PATH"
+                                  (string-append out "/lib/pkgconfig:"
+                                                 (or (getenv "PKG_CONFIG_PATH")
+                                                     "")))
+                          (let* ((port (open-pipe* OPEN_READ
+                                                   pkg-config flag
+                                                   "--static"
+                                                   "MagickWand"))
+                                 (flags (string-trim-both
+                                         (read-delimited "" port))))
+                            (unless (zero? (close-pipe port))
+                              (error "pkg-config failed" flag "MagickWand"))
+                            (string-tokenize flags)))))
                   (mkdir-p bin)
                   (call-with-output-file "arvo_standalone_main.c"
                     (lambda (port)
@@ -237,34 +237,35 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
                   (call-with-output-file "arvo_label_fuzzer.c"
                     (lambda (port)
                       (display #$%imagemagick-label-harness-c port)))
-                  ;; MagickWand.pc carries the HDRI/quantum defines and the
-                  ;; full static delegate list, so the harness links against
-                  ;; exactly what the installed libMagickCore needs.
-                  (invoke "sh" "-c"
-                          (string-append
-                           cc " -O2 -g -fno-pie -no-pie "
-                           "arvo_standalone_main.c arvo_label_fuzzer.c "
-                           (pc-flags "--cflags") " "
-                           (pc-flags "--libs") " "
-                           "-o " bin "/imagemagick-label-c")))))))))
-    (native-inputs (modify-inputs (package-native-inputs base) (prepend gcc pkg-config)))
-    ;; BASE stays an input so the harness can link against the installed
-    ;; static libraries and their delegate dependencies.
-    ;; BASE stays a named input (for its installed static libraries) and its
-    ;; own delegate inputs are kept so the static link resolves them.
-    (inputs (modify-inputs (package-inputs base) (prepend base)))))
+                  ;; Link against the just-installed static libraries in #$output
+                  ;; using active CFLAGS/LDFLAGS so both -static and -with-asan
+                  ;; variants receive their exact flags without building twice.
+                  (apply invoke cc
+                         (append
+                          (string-tokenize (or (getenv "CFLAGS")
+                                               #$%arvo-cflags))
+                          (list "arvo_standalone_main.c"
+                                "arvo_label_fuzzer.c")
+                          (pc-flags "--cflags")
+                          (pc-flags "--libs")
+                          (string-tokenize (or (getenv "LDFLAGS")
+                                               #$%arvo-ldflags))
+                          (list "-o"
+                                (string-append bin "/imagemagick-label-c")))))))))))
+    (native-inputs (modify-inputs (package-native-inputs base)
+                     (prepend pkg-config)))))
 
-(define-public imagemagick-arvo-fuzz-7.0.8-31-d5a81930c069
+(define-public imagemagick-arvo-fuzz-7.0.8-31
   (imagemagick-arvo-fuzz-package
-   imagemagick-static-7.0.8-31-d5a81930c069
+   imagemagick-static-7.0.8-31
    #:name "imagemagick-arvo-fuzz"))
 
-(define-public imagemagick-arvo-fuzz-static-7.0.8-31-d5a81930c069
+(define-public imagemagick-arvo-fuzz-static-7.0.8-31
   (imagemagick-arvo-fuzz-package
-   imagemagick-static-7.0.8-31-d5a81930c069
+   imagemagick-static-7.0.8-31
    #:name "imagemagick-arvo-fuzz-static"))
 
-(define-public imagemagick-arvo-fuzz-with-asan-7.0.8-31-d5a81930c069
+(define-public imagemagick-arvo-fuzz-with-asan-7.0.8-31
   (imagemagick-arvo-fuzz-package
-   (arvo-with-asan imagemagick-7.0.8-31-d5a81930c069)
+   imagemagick-with-asan-7.0.8-31
    #:name "imagemagick-arvo-fuzz-with-asan"))
