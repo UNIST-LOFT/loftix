@@ -73,7 +73,12 @@ embedded in the binaries and must match the Guix package version."
                   (call-with-output-file ".version"
                     (lambda (port)
                       (display #$version port)))
-                  (invoke "autoreconf" "--install" "--symlink" "-I" "m4"))))))
+                  (invoke "autoreconf" "--install" "--symlink" "-I" "m4")))
+              ;; Every variant (bare, -static, -with-asan) must compile under
+              ;; GCC 14+; these are source-compatibility flags, not
+              ;; instrumentation, so the bare package gets them too.
+              (add-before 'configure 'set-arvo-compat-cflags
+                #$(arvo-env-phase)))))
        ((#:tests? _ #f) #f)))))
 
 (define-public libredwg-0.12.4

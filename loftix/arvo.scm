@@ -130,7 +130,13 @@ tests disabled, debug symbols preserved."
               (add-before 'configure 'set-arvo-asan
                 (lambda _
                   (use-modules (loftix transform))
-                  (append-env "CFLAGS" "-fsanitize=address" #f)
+                  ;; Same source-compatibility flags as the static build:
+                  ;; old C projects do not compile cleanly under GCC 14+
+                  ;; without them, and the sanitizer is only additive.
+                  (append-env "CFLAGS"
+                              (string-append #$%arvo-cflags
+                                             " -fsanitize=address")
+                              #f)
                   (append-env "LDFLAGS" "-fsanitize=address" #f)
                   (setenv "ASAN_OPTIONS" "detect_leaks=0"))))))
        ((#:strip-binaries? _ #t) #f)
