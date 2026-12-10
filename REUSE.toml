@@ -210,8 +210,7 @@ SPDX-FileCopyrightText = '张霄汉'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
-path = [ 'bugs/cve/2022/0713/heap_overflow_poc',
-         'bugs/cve/2022/1907/poc4.mobi',
+path = [ 'bugs/cve/2022/1907/poc4.mobi',
          'bugs/cve/2022/1908/poc5.mobi' ]
 SPDX-FileCopyrightText = 'Ruitong'
 SPDX-License-Identifier = 'CC0-1.0'

@@ -213,6 +213,23 @@
       ("potrace" "-o /dev/null ~a"
        "cve/2013/7437/1.bmp"
        "cve/2013/7437/2.bmp")))
+    ("radare2"
+     (("CVE-2022-0419" "5.3.1")
+      ("radare2" "~a" "cve/2022/0419/nullpointerdereference"))
+     (("CVE-2022-0849" "5.3.1")
+      ("radare2" "-Aq ~a" "cve/2022/0849/poc_uaf_r_reg_get"))
+     (("CVE-2022-1031" "5.3.1")
+      ("radare2" "-Aq ~a" "cve/2022/1031/tests_65185"))
+     (("CVE-2022-1061" "5.3.1" "asan")
+      ("radare2" "~a" "cve/2022/1061/tests_65306"))
+     (("CVE-2022-1284" "5.3.1" "asan")
+      ("radare2" "-Aq ~a" "cve/2022/1284/uaf-aef"))
+     (("CVE-2022-1649" "5.3.1")
+      ("radare2" "~a" "cve/2022/1649/machonull"))
+     (("CVE-2023-47016" "5.3.1")
+      ("radare2" "~a" "cve/2023/47016/rabin_hbo_194"))
+     (("CVE-2025-63745" "6.0.4")
+      ("radare2" "~a" "cve/2025/63745/crash_002.bin")))
     ("zziplib"
      (("CVE-2017-5974" "0.13.62" "asan")
       ("unzzipcat-mem" "~a" "cve/2017/5974/heap-overflow.zip"))

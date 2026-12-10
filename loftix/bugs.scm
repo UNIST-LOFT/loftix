@@ -50,16 +50,16 @@
 (define-public bux
   (package
     (name "bux")
-    (version "2026.12.07")
+    (version "2026.12.10")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/UNIST-LOFT/loftix")
-             (commit "d04903150a5b116a2a17dfaac9c15d1887114b8b")))
+             (commit "fc828add5d9c8b5838eff0b0c2c2e56d31c02971")))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1r68y93inzmpaf835di9y8xbw31z0pxz7csmb3x6fqxz1n5d7bhi"))))
+        (base32 "0zlib5k9r92nfjlrkp65ds2zh0s4m93hfb5sqy8m19xn4hakh8nr"))))
     (build-system copy-build-system)
     (arguments
      (list #:install-plan
@@ -771,7 +771,20 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
                      (lambda _ (mkdir-p (string-append #$output "/lib")))))
       #:tests? #f))                     ;tests require git and network access
     (native-inputs (list pkg-config))
-    (inputs (list capstone libuv openssl zip))))
+    (inputs (list capstone libuv libzip openssl zip zlib))))
+
+(define-public radare2-with-asan-5.3.1
+  (package/inherit radare2-5.3.1
+    (name "radare2-with-asan")
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-before 'configure 'enable-asan
+              (lambda _
+                (setenv "CFLAGS" "-O2 -g -fsanitize=address")
+                (setenv "LDFLAGS" "-fsanitize=address")
+                (setenv "ASAN_OPTIONS" "detect_leaks=0")))))))))
 
 (define-public zziplib-0.13.62
   (package
