@@ -3,7 +3,7 @@ Use guix-provided sdb instead of a meson subproject.
 SPDX-FileCopyrightText: 2025 bdunahu
 SPDX-License-Identifier: GPL-3.0-or-later
 SPDX-FileCopyrightText: 2026 Sergi Alvarez
-SPDX-License-Identifier: LGPL-3.0-or-later
+SPDX-License-Identifier: LGPL-3.0-only
 
 diff --git a/libr/anal/d/meson.build b/libr/anal/d/meson.build
 index bc4b7ccf22..cd1af6e84b 100644

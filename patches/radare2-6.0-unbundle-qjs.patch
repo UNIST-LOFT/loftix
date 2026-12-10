@@ -3,7 +3,7 @@ Use guix-provided qjs instead of a meson subproject.
 SPDX-FileCopyrightText: 2025 bdunahu
 SPDX-License-Identifier: GPL-3.0-or-later
 SPDX-FileCopyrightText: 2025 Sergi Alvarez
-SPDX-License-Identifier: LGPL-3.0-or-later
+SPDX-License-Identifier: LGPL-3.0-only
 
 diff --git a/libr/lang/meson.build b/libr/lang/meson.build
 index 0742e0e531..a6367cea39 100644
