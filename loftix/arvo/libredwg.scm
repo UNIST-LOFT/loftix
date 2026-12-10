@@ -62,7 +62,15 @@ embedded in the binaries and must match the Guix package version."
               (delete 'bootstrap)
               (add-after 'unpack 'set-arvo-tarball-version
                 (lambda _
+                  ;; Guix builds have no /bin/sh: configure.ac calls this
+                  ;; script through m4_esyscmd, so its shebang must point to
+                  ;; the build environment before autoreconf regenerates
+                  ;; 'configure'.
+                  (patch-shebang "build-aux/git-version-gen")
                   (call-with-output-file ".tarball-version"
+                    (lambda (port)
+                      (display #$version port)))
+                  (call-with-output-file ".version"
                     (lambda (port)
                       (display #$version port)))
                   (invoke "autoreconf" "--install" "--symlink" "-I" "m4"))))))
