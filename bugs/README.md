@@ -370,6 +370,19 @@ of the proof-of-concept input files.
       potrace cve/2013/7437/2.bmp
 
 
+## Radare2
+
+- [CVE-2022-0419](https://huntr.dev/bounties/1f84e79d-70e7-4b29-8b48-a108f81c89aa)
+- [CVE-2022-0713](https://huntr.dev/bounties/d35b3dff-768d-4a09-a742-c18ca8f56d3c)
+- [CVE-2022-0849](https://github.com/radareorg/radare2/pull/19791)
+- [CVE-2022-1031](https://github.com/radareorg/radare2/pull/19851)
+- [CVE-2022-1061](https://huntr.dev/bounties/a7546dae-01c5-4fb0-8a8e-c04ea4e9bac7)
+- [CVE-2022-1284](https://huntr.com/bounties/e98ad92c-3a64-48fb-84d4-d13afdbcbdd7)
+- [CVE-2022-1649](https://huntr.com/bounties/c07e4918-cf86-4d2e-8969-5fb63575b449)
+- [CVE-2023-47016](https://github.com/radareorg/radare2/issues/22349)
+- [CVE-2025-63745](https://github.com/radareorg/radare2/issues/24660)
+
+
 ## ZZIPlib
 
 - CVE-2017-5974: [heap buffer overflow][ago-2017-5974]

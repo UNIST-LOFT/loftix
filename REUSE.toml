@@ -181,6 +181,23 @@ SPDX-FileCopyrightText = '张岑'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
+path = 'bugs/cve/2022/0419/nullpointerdereference'
+SPDX-FileCopyrightText = 'Angelos T. Kalaitzidis'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = [ 'bugs/cve/2022/0849/poc_uaf_r_reg_get',
+         'bugs/cve/2022/1031/tests_65185',
+         'bugs/cve/2022/1061/tests_65306' ]
+SPDX-FileCopyrightText = 'peacock-doris'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2022/1284/uaf-aef'
+SPDX-FileCopyrightText = 'hdthky'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
 path = [ 'bugs/cve/2022/1533/poc_s.mobi',
          'bugs/cve/2022/1534/poc.mobi',
          'bugs/cve/2022/2279/poc_n.mobi' ]
@@ -188,7 +205,13 @@ SPDX-FileCopyrightText = 'Jieyong Ma'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
-path = [ 'bugs/cve/2022/1907/poc4.mobi',
+path = 'bugs/cve/2022/1649/machonull'
+SPDX-FileCopyrightText = '张霄汉'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = [ 'bugs/cve/2022/0713/heap_overflow_poc',
+         'bugs/cve/2022/1907/poc4.mobi',
          'bugs/cve/2022/1908/poc5.mobi' ]
 SPDX-FileCopyrightText = 'Ruitong'
 SPDX-License-Identifier = 'CC0-1.0'
@@ -196,6 +219,11 @@ SPDX-License-Identifier = 'CC0-1.0'
 [[annotations]]
 path = 'bugs/cve/2022/1987/poc.mobi'
 SPDX-FileCopyrightText = 'beidasoft'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2023/47016/rabin_hbo_194'
+SPDX-FileCopyrightText = 'gandalf4a'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
@@ -217,6 +245,11 @@ SPDX-License-Identifier = 'CC0-1.0'
 [[annotations]]
 path = 'bugs/cve/2025/48060/3272.jq'
 SPDX-FileCopyrightText = 'Giacomo Priamo'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2025/63745/crash_002.bin'
+SPDX-FileCopyrightText = 'Vlatko Kosturjak'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
