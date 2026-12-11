@@ -16,15 +16,24 @@
   #:export (imagemagick-7.0.8-61-0.492b1e98b1d9
             imagemagick-static-7.0.8-61-0.492b1e98b1d9
             imagemagick-with-asan-7.0.8-61-0.492b1e98b1d9
+            imagemagick-arvo-fuzz-7.0.8-61-0.492b1e98b1d9
+            imagemagick-arvo-fuzz-static-7.0.8-61-0.492b1e98b1d9
+            imagemagick-arvo-fuzz-with-asan-7.0.8-61-0.492b1e98b1d9
             imagemagick-7.0.10-19
             imagemagick-static-7.0.10-19
             imagemagick-with-asan-7.0.10-19
             imagemagick-7.0.8-42
             imagemagick-static-7.0.8-42
             imagemagick-with-asan-7.0.8-42
+            imagemagick-arvo-fuzz-7.0.8-42
+            imagemagick-arvo-fuzz-static-7.0.8-42
+            imagemagick-arvo-fuzz-with-asan-7.0.8-42
             imagemagick-7.0.8-54
             imagemagick-static-7.0.8-54
             imagemagick-with-asan-7.0.8-54
+            imagemagick-arvo-fuzz-7.0.8-54
+            imagemagick-arvo-fuzz-static-7.0.8-54
+            imagemagick-arvo-fuzz-with-asan-7.0.8-54
             imagemagick-7.0.8-31
             imagemagick-static-7.0.8-31
             imagemagick-with-asan-7.0.8-31
@@ -269,3 +278,197 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
   (imagemagick-arvo-fuzz-package
    imagemagick-with-asan-7.0.8-31
    #:name "imagemagick-arvo-fuzz-with-asan"))
+
+;;; Pure-C MagickCore encoder harnesses for MAT (CVE-2019-15140), JNX
+;;; (CVE-2019-17541), and MVG (CVE-2019-17547).  The magick CLI requires a
+;;; "FORMAT:@@" prefix to dispatch formatless/extensionless inputs to these
+;;; coders, whereas BinRadar's afl-qemu-trace (binradar-trace.c) and
+;;; testcase_checker.py only substitute standalone "@@" tokens and feed
+;;; extensionless generated concrete testcases.  Mirroring OSS-Fuzz's
+;;; Magick++/fuzz/encoder_fuzzer.cc directly via MagickCore keeps the binary
+;;; pure C (no libstdc++) with TEST_CMD="@@".
+(define %imagemagick-encoder-harness-c
+  "#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <MagickCore/MagickCore.h>
+
+#ifndef ARVO_IM_FORMAT
+#define ARVO_IM_FORMAT \"MAT\"
+#endif
+#ifndef ARVO_IM_LIST_LENGTH
+#define ARVO_IM_LIST_LENGTH 16
+#endif
+#ifndef ARVO_IM_WRITE
+#define ARVO_IM_WRITE 0
+#endif
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+{
+  ExceptionInfo *exception = NULL;
+  ImageInfo *image_info = NULL;
+  Image *image = NULL;
+
+  MagickCoreGenesis(NULL, MagickFalse);
+  (void) SetMagickResourceLimit(MemoryResource, 1000000000);
+  (void) SetMagickResourceLimit(MapResource, 500000000);
+  (void) SetMagickResourceLimit(WidthResource, 2048);
+  (void) SetMagickResourceLimit(HeightResource, 2048);
+  (void) SetMagickResourceLimit(ListLengthResource, ARVO_IM_LIST_LENGTH);
+
+  exception = AcquireExceptionInfo();
+  image_info = AcquireImageInfo();
+  if (exception != NULL && image_info != NULL) {
+    (void) CopyMagickString(image_info->magick, ARVO_IM_FORMAT,
+                            MagickPathExtent);
+    (void) snprintf(image_info->filename, MagickPathExtent, \"%s:\",
+                    ARVO_IM_FORMAT);
+    image = BlobToImage(image_info, data, size, exception);
+    if (image != NULL) {
+#if ARVO_IM_WRITE
+      size_t out_len = 0;
+      void *out_blob = NULL;
+      (void) CopyMagickString(image->magick, ARVO_IM_FORMAT, MagickPathExtent);
+      out_blob = ImageToBlob(image_info, image, &out_len, exception);
+      if (out_blob != NULL)
+        RelinquishMagickMemory(out_blob);
+#endif
+      DestroyImageList(image);
+    }
+  }
+  if (image_info != NULL)
+    DestroyImageInfo(image_info);
+  if (exception != NULL)
+    DestroyExceptionInfo(exception);
+  MagickCoreTerminus();
+  return 0;
+}
+")
+
+(define* (imagemagick-arvo-encoder-package base #:key name binary-name
+                                           format (list-length 16)
+                                           (write? #f))
+  "Build a pure-C MagickCore encoder harness against BASE's static libraries."
+  (package
+    (inherit base)
+    (name name)
+    (arguments
+     (substitute-keyword-arguments (package-arguments base)
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-after 'install 'build-arvo-harness
+              (lambda* (#:key outputs #:allow-other-keys)
+                (use-modules (ice-9 popen)
+                             (ice-9 rdelim)
+                             (srfi srfi-13))
+                (let* ((out (assoc-ref outputs "out"))
+                       (bin (string-append out "/bin"))
+                       (pkg-config (which "pkg-config"))
+                       (cc #$(cc-for-target))
+                       (pc-flags
+                        (lambda (flag)
+                          (setenv "PKG_CONFIG_PATH"
+                                  (string-append out "/lib/pkgconfig:"
+                                                 (or (getenv "PKG_CONFIG_PATH")
+                                                     "")))
+                          (let* ((port (open-pipe* OPEN_READ
+                                                   pkg-config flag
+                                                   "--static"
+                                                   "MagickCore"))
+                                 (flags (string-trim-both
+                                         (read-delimited "" port))))
+                            (unless (zero? (close-pipe port))
+                              (error "pkg-config failed" flag "MagickCore"))
+                            (string-tokenize flags)))))
+                  (mkdir-p bin)
+                  (call-with-output-file "arvo_standalone_main.c"
+                    (lambda (port)
+                      (display #$%arvo-standalone-main-c port)))
+                  (call-with-output-file "arvo_encoder_fuzzer.c"
+                    (lambda (port)
+                      (display #$%imagemagick-encoder-harness-c port)))
+                  (apply invoke cc
+                         (append
+                          (string-tokenize (or (getenv "CFLAGS")
+                                               #$%arvo-cflags))
+                          (list (string-append "-DARVO_IM_FORMAT=\""
+                                               #$format "\"")
+                                (string-append "-DARVO_IM_LIST_LENGTH="
+                                               #$(number->string list-length))
+                                (string-append "-DARVO_IM_WRITE="
+                                               #$(if write? "1" "0"))
+                                "arvo_standalone_main.c"
+                                "arvo_encoder_fuzzer.c")
+                          (pc-flags "--cflags")
+                          (pc-flags "--libs")
+                          (string-tokenize (or (getenv "LDFLAGS")
+                                               #$%arvo-ldflags))
+                          (list "-o"
+                                (string-append bin "/" #$binary-name)))))))))))
+    (native-inputs (modify-inputs (package-native-inputs base)
+                     (prepend pkg-config)))))
+
+(define-public imagemagick-arvo-fuzz-7.0.8-42
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-42
+   #:name "imagemagick-arvo-fuzz"
+   #:binary-name "imagemagick-mat-c"
+   #:format "MAT" #:list-length 32 #:write? #t))
+
+(define-public imagemagick-arvo-fuzz-static-7.0.8-42
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-42
+   #:name "imagemagick-arvo-fuzz-static"
+   #:binary-name "imagemagick-mat-c"
+   #:format "MAT" #:list-length 32 #:write? #t))
+
+(define-public imagemagick-arvo-fuzz-with-asan-7.0.8-42
+  (imagemagick-arvo-encoder-package
+   imagemagick-with-asan-7.0.8-42
+   #:name "imagemagick-arvo-fuzz-with-asan"
+   #:binary-name "imagemagick-mat-c"
+   #:format "MAT" #:list-length 32 #:write? #t))
+
+(define-public imagemagick-arvo-fuzz-7.0.8-54
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-54
+   #:name "imagemagick-arvo-fuzz"
+   #:binary-name "imagemagick-jnx-c"
+   #:format "JNX" #:list-length 16 #:write? #f))
+
+(define-public imagemagick-arvo-fuzz-static-7.0.8-54
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-54
+   #:name "imagemagick-arvo-fuzz-static"
+   #:binary-name "imagemagick-jnx-c"
+   #:format "JNX" #:list-length 16 #:write? #f))
+
+(define-public imagemagick-arvo-fuzz-with-asan-7.0.8-54
+  (imagemagick-arvo-encoder-package
+   imagemagick-with-asan-7.0.8-54
+   #:name "imagemagick-arvo-fuzz-with-asan"
+   #:binary-name "imagemagick-jnx-c"
+   #:format "JNX" #:list-length 16 #:write? #f))
+
+(define-public imagemagick-arvo-fuzz-7.0.8-61-0.492b1e98b1d9
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-61-0.492b1e98b1d9
+   #:name "imagemagick-arvo-fuzz"
+   #:binary-name "imagemagick-mvg-c"
+   #:format "MVG" #:list-length 16 #:write? #t))
+
+(define-public imagemagick-arvo-fuzz-static-7.0.8-61-0.492b1e98b1d9
+  (imagemagick-arvo-encoder-package
+   imagemagick-static-7.0.8-61-0.492b1e98b1d9
+   #:name "imagemagick-arvo-fuzz-static"
+   #:binary-name "imagemagick-mvg-c"
+   #:format "MVG" #:list-length 16 #:write? #t))
+
+(define-public imagemagick-arvo-fuzz-with-asan-7.0.8-61-0.492b1e98b1d9
+  (imagemagick-arvo-encoder-package
+   imagemagick-with-asan-7.0.8-61-0.492b1e98b1d9
+   #:name "imagemagick-arvo-fuzz-with-asan"
+   #:binary-name "imagemagick-mvg-c"
+   #:format "MVG" #:list-length 16 #:write? #t))

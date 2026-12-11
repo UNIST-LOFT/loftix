@@ -331,27 +331,9 @@
 (define-public ffmpeg-with-asan-4.4-dev-0.a406dde1d21b
   (arvo-with-asan ffmpeg-4.4-dev-0.a406dde1d21b))
 
-;; CVE-2020-35965's ARVO reproducer is the EXR decoder fuzzer; the CLI now
-;; reaches exr_pipe but decodes it without fault, so keep a harness variant
-;; that calls the decoder the way OSS-Fuzz did.
-(define-public ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b
-  (ffmpeg-at-source
-   (ffmpeg-source "4.4-dev-0.a406dde1d21b"
-                  "a406dde1d21b9f253f996e94a2fd2045898f9c37"
-                  "0i043r6f80gdi8vll6p4ybfi1lnjq824dwkvv96h363kd14jk6d5")
-   "4.4-dev-0.a406dde1d21b"
-   ;; target_dec_fuzzer.c registers every decoder's codec_list entry, and the
-   ;; EXR decoder references ff_mjpeg_decoder, so mjpeg must be built too.
-   '("--enable-decoder=exr,mjpeg")
-   #:harnesses
-   '(("ffmpeg_AV_CODEC_ID_EXR_fuzzer" "tools/target_dec_fuzzer.c"
-      "-DFFMPEG_DECODER=exr"))))
-
-(define-public ffmpeg-arvo-fuzz-static-4.4-dev-0.a406dde1d21b
-  (package (inherit ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b)
-           (name "ffmpeg-arvo-fuzz-static")))
-(define-public ffmpeg-arvo-fuzz-with-asan-4.4-dev-0.a406dde1d21b
-  (arvo-with-asan ffmpeg-arvo-fuzz-4.4-dev-0.a406dde1d21b))
+;; CVE-2020-35965 reproduces directly through the ffmpeg CLI once
+;; image_exr_pipe is enabled above (`-nostdin -f exr_pipe -i @@ -f null -`),
+;; so no separate decoder harness package is needed here.
 
 (define-public ffmpeg-6.1-dev-0.e8a63b4763bf
   (ffmpeg-at-source %ffmpeg-jpegxl-source "6.1-dev-0.e8a63b4763bf"

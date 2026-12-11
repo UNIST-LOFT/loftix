@@ -16,6 +16,9 @@
   #:export (libredwg-0.12.4-0.1d691254204d
             libredwg-static-0.12.4-0.1d691254204d
             libredwg-with-asan-0.12.4-0.1d691254204d
+            libredwg-arvo-fuzz-0.12.4-0.1d691254204d
+            libredwg-arvo-fuzz-static-0.12.4-0.1d691254204d
+            libredwg-arvo-fuzz-with-asan-0.12.4-0.1d691254204d
             libredwg-0.12.5-0.5363f2eaaa83
             libredwg-static-0.12.5-0.5363f2eaaa83
             libredwg-with-asan-0.12.5-0.5363f2eaaa83))
@@ -91,6 +94,54 @@ string while VERSION matches docs/work/plans/libredwg_versions.json."
 
 (define-public libredwg-with-asan-0.12.4-0.1d691254204d
   (arvo-with-asan libredwg-0.12.4-0.1d691254204d))
+
+;; CVE-2021-45950 requires the in-tree pure-C OSS-Fuzz harness
+;; (examples/llvmfuzz.c): CLI tools reject the truncated DXF input on
+;; parse error before the encode/free path reached by llvmfuzz.c.
+(define* (libredwg-arvo-fuzz-package base #:key name)
+  (package
+    (inherit base)
+    (name name)
+    (arguments
+     (substitute-keyword-arguments (package-arguments base)
+       ((#:configure-flags flags #~'())
+        #~(append #$flags '("--enable-static" "--disable-shared")))
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-after 'install 'build-arvo-harness
+              (lambda* (#:key outputs #:allow-other-keys)
+                (use-modules (srfi srfi-13))
+                (let* ((out (assoc-ref outputs "out"))
+                       (bin (string-append out "/bin"))
+                       (cc #$(cc-for-target)))
+                  (mkdir-p bin)
+                  (call-with-output-file "arvo_standalone_main.c"
+                    (lambda (port)
+                      (display #$%arvo-standalone-main-c port)))
+                  (apply invoke cc
+                         (append
+                          (string-tokenize (or (getenv "CFLAGS")
+                                               #$%arvo-cflags))
+                          (list "-Iinclude" "-Isrc"
+                                "examples/llvmfuzz.c"
+                                "arvo_standalone_main.c"
+                                "src/.libs/libredwg.a"
+                                "-lm")
+                          (string-tokenize (or (getenv "LDFLAGS")
+                                               #$%arvo-ldflags))
+                          (list "-o" (string-append bin "/llvmfuzz")))))))))))))
+
+(define-public libredwg-arvo-fuzz-0.12.4-0.1d691254204d
+  (libredwg-arvo-fuzz-package libredwg-static-0.12.4-0.1d691254204d
+                              #:name "libredwg-arvo-fuzz"))
+
+(define-public libredwg-arvo-fuzz-static-0.12.4-0.1d691254204d
+  (libredwg-arvo-fuzz-package libredwg-static-0.12.4-0.1d691254204d
+                              #:name "libredwg-arvo-fuzz-static"))
+
+(define-public libredwg-arvo-fuzz-with-asan-0.12.4-0.1d691254204d
+  (libredwg-arvo-fuzz-package libredwg-with-asan-0.12.4-0.1d691254204d
+                              #:name "libredwg-arvo-fuzz-with-asan"))
 
 (define-public libredwg-0.12.5-0.5363f2eaaa83
   (libredwg-at-commit %libredwg-0.12.5-commit
