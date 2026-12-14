@@ -81,7 +81,7 @@
 
 (define-public qemu-for-binradar
   (let ((base-version "4.1.1")
-        (commit "e2fd0a30cf251816b9b3ba30f09b068ec599ab8d")
+        (commit "0111c461fdf8f0c5843d320252a7517bfdbb261d")
         (revision "type-infer"))
     (hidden-package
       (package

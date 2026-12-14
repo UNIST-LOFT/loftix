@@ -306,7 +306,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
   (package
     (inherit fuzzolic-solver)
     (name "binradar-solver")
-    (version "0.3.4")
+    (version "0.4.1")
     (source
      (origin
        (method git-fetch)
@@ -315,7 +315,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
              (commit version)))
        (file-name (git-file-name "binradar" version))
        (sha256
-        (base32 "1n50rbh4dmskyfn06x8718yhzlw62fvjbz77cvgd6b1yp9sq2p8n"))
+        (base32 "084b3wp6448v21i18wp3j4xpwqnd5fsfpmjrq57lxn06sman5gww"))
        (patches
         (search-patches "patches/binradar-solver-unbundle.patch"
                         "patches/binradar-utils-make.patch"
@@ -353,19 +353,20 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
               (prepend binutils coreutils grep)))
     (synopsis "CLI utilities for BinRadar")))
 
-(define-public binradar-benchmarks
+(define-public binradar-resources
   (package
-    (name "binradar-benchmarks")
+    (name "binradar-resources")
     (version (package-version binradar-solver))
     (source (package-source binradar-solver))
     (build-system copy-build-system)
     (arguments
-     (list #:install-plan #~'(("benchmarks" "share/binradar/benchmarks"))))
+     (list #:install-plan
+           #~'(("resources" "share/binradar")
+               ("benchmarks" "share/binradar/benchmarks"))))
     (home-page (package-home-page binradar-solver))
-    (synopsis "Benchmark metadata for BinRadar")
+    (synopsis "Resource files for BinRadar")
     (description
-     "This package contains the metadata for running BinRadar
-with the benchmark used to evaluate taosc.")
+     "This package contains the resources for running BinRadar.")
     (license (package-license binradar-solver))))
 
 (define-public binradar
@@ -416,13 +417,12 @@ with the benchmark used to evaluate taosc.")
                    (simple-format #f "~a~s\n"
                      assign
                      (search-input-file
-                      inputs "share/binradar/benchmarks/loftix/brpatch.c")))
+                      inputs "share/binradar/patches/brpatch.c")))
                   (("^(BRPATCH_CACHED_SOURCE = ).*" _ assign)
                    (simple-format #f "~a~s\n"
                      assign
                      (search-input-file
-                      inputs
-                      "share/binradar/benchmarks/loftix/brpatch-cached.c")))
+                      inputs "share/binradar/patches/brpatch-cached.c")))
                   ((" _e9_executable\\(\"(e9[a-z]+)\"\\)" _ prog)
                    (simple-format #f " ~s"
                      (search-input-file inputs (string-append "bin/" prog)))))
@@ -443,7 +443,7 @@ with the benchmark used to evaluate taosc.")
     (inputs (modify-inputs inputs
               (prepend aflplusplus-for-binradar
                        aflplusplus-for-binradar-stacktrace
-                       binradar-benchmarks
+                       binradar-resources
                        binradar-solver
                        binradar-utils
                        binutils
