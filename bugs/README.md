@@ -381,6 +381,7 @@ of the proof-of-concept input files.
 - [CVE-2022-1649](https://huntr.com/bounties/c07e4918-cf86-4d2e-8969-5fb63575b449)
 - [CVE-2023-47016](https://github.com/radareorg/radare2/issues/22349)
 - [CVE-2025-63745](https://github.com/radareorg/radare2/issues/24660)
+- [CVE-2026-14788](https://github.com/radareorg/radare2/issues/26049)
 
 
 ## ZZIPlib
