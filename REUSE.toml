@@ -191,6 +191,11 @@ SPDX-FileCopyrightText = '张岑'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
+path = 'bugs/cve/2021/28236/poc1.dwg'
+SPDX-FileCopyrightText = 'zodf0055980'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
 path = 'bugs/cve/2022/0419/nullpointerdereference'
 SPDX-FileCopyrightText = 'Angelos T. Kalaitzidis'
 SPDX-License-Identifier = 'CC0-1.0'
@@ -259,6 +264,11 @@ SPDX-License-Identifier = 'CC0-1.0'
 [[annotations]]
 path = 'bugs/cve/2025/63745/crash_002.bin'
 SPDX-FileCopyrightText = 'Vlatko Kosturjak'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2026/15184/poc.dwg'
+SPDX-FileCopyrightText = 'HackC0der'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]

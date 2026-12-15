@@ -231,6 +231,12 @@ of the proof-of-concept input files.
 - [CVE-2022-2279](https://huntr.com/bounties/68c249e2-779d-4871-b7e3-851f03aca2de)
 
 
+## LibreDWG
+
+- [CVE-2021-28236](https://github.com/LibreDWG/libredwg/issues/324)
+- [CVE-2026-15184](https://github.com/LibreDWG/libredwg/issues/1253)
+
+
 ## libtiff
 
 - BZ#2633: [heap buffer overflow][maptools-2633]:

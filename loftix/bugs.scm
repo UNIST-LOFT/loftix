@@ -561,6 +561,33 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
 (define-public libmobi-with-asan-0.7 (with-asan libmobi-0.7))
 (define-public libmobi-with-asan-0.6 (with-asan libmobi-0.6))
 
+(define-public libredwg-0.13.3
+  (package
+    (inherit libredwg)
+    (version "0.13.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "mirror://gnu/libredwg/libredwg-"
+                           version ".tar.xz"))
+       (sha256
+        (base32 "0vl1x20zw4nafw86f98w5i5sry7krvj20igzh6j7fivlibkzdwc3"))))))
+
+(define-public libredwg-0.12.3
+  (package
+    (inherit libredwg)
+    (version "0.12.3")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "mirror://gnu/libredwg/libredwg-"
+                           version ".tar.xz"))
+       (sha256
+        (base32 "1vhm3r3zr8hh0jbvv6qdykh1x14r4c1arl1qj48i4cx2dd3366mk"))))))
+
+(define-public libredwg-static-0.13.3 (static libredwg-0.13.3))
+(define-public libredwg-static-0.12.3 (static libredwg-0.12.3))
+
 (define-public libtiff-4.0.7
   (package
     (inherit libtiff)
