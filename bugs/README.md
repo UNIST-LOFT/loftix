@@ -361,6 +361,15 @@ of the proof-of-concept input files.
 - [CVE-2019-11411](https://bugs.ghostscript.com/show_bug.cgi?id=700938)
 
 
+## MuPDF
+
+- [CVE-2017-17858](https://bugs.ghostscript.com/show_bug.cgi?id=698819)
+- [CVE-2018-6187](https://bugs.ghostscript.com/show_bug.cgi?id=698908)
+- [CVE-2018-1000038](https://bugs.ghostscript.com/show_bug.cgi?id=698884)
+- [CVE-2018-1000039](https://bugs.ghostscript.com/show_bug.cgi?id=698883)
+- [CVE-2018-1000051](https://bugs.ghostscript.com/show_bug.cgi?id=698873)
+
+
 ## potrace
 
 - CVE-2013-7437: [possible heap overflow][redhat-955808]

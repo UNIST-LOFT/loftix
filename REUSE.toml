@@ -149,6 +149,11 @@ SPDX-FileCopyrightText = 'Zhao Liang'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
+path = 'bugs/cve/2018/6187/crash.pdf'
+SPDX-FileCopyrightText = 'Young_X'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
 path = 'bugs/cve/2018/8806/heap-use-after-free.swf'
 SPDX-FileCopyrightText = 'ProbeFuzzer'
 SPDX-License-Identifier = 'CC0-1.0'
@@ -166,6 +171,11 @@ SPDX-License-Identifier = 'MIT'
 [[annotations]]
 path = 'bugs/cve/2018/19664/heap-buffer-overflow-2.jpg'
 SPDX-FileCopyrightText = 'cool-tomato'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2018/1000051/1.pdf'
+SPDX-FileCopyrightText = 'Sebastian Feldmann'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
@@ -332,6 +342,9 @@ SPDX-License-Identifier = 'GPL-2.0-or-later'
 
 [[annotations]]
 path = [ '**/README.md',
+         'bugs/cve/2017/17858/in1.pdf',
+         'bugs/cve/2018/1000038/5494.pdf',
+         'bugs/cve/2018/1000039/5492.pdf',
          'bugs/cve/2019/11411/700938.js',
          'bugs/cve/2021/38592/5015159715266560.wasm',
          'bugs/cve/2023/50246/heap-buffer-overflow.json',

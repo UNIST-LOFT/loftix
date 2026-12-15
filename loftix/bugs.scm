@@ -29,6 +29,7 @@
   #:use-module (gnu packages javascript)
   #:use-module (gnu packages libevent)
   #:use-module (gnu packages mp3)
+  #:use-module (gnu packages pdf)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
@@ -200,35 +201,18 @@
     (inherit base)
     (name (string-append (package-name base) "-with-asan"))
     (arguments
-     (case (build-system-name (package-build-system base))
-       ((cmake)
-        (substitute-keyword-arguments arguments
-          ((#:phases phases #~%standard-phases)
-           (with-imported-modules '((loftix transform))
-             #~(modify-phases #$phases
-                 (add-before 'configure 'set-env
-                   (lambda _
-                     (use-modules (loftix transform))
-                     (append-env "CFLAGS" "-fsanitize=address" "-O2 -g")
-                     (append-env "LDFLAGS" "-fsanitize=address" #f)
-                     (setenv "ASAN_OPTIONS" "detect_leaks=0"))))))
-          ((#:tests? _ #f)
-           #f)))
-       ((gnu)
-        (substitute-keyword-arguments arguments
-          ((#:make-flags flags #~'())
-           (with-imported-modules '((loftix transform))
-             #~((@ (loftix transform) append-make-flag)
-                #$flags
-                '(("CFLAGS" "-fsanitize=address" "-O2 -g")
-                  ("LDFLAGS" "-fsanitize=address")))))
-          ((#:phases phases #~%standard-phases)
-           #~(modify-phases #$phases
-               (add-before 'build 'set-env
-                 (lambda _
-                   (setenv "ASAN_OPTIONS" "detect_leaks=0")))))
-          ((#:tests? _ #f)
-           #f)))))))
+     (substitute-keyword-arguments arguments
+       ((#:phases phases #~%standard-phases)
+        (with-imported-modules '((loftix transform))
+          #~(modify-phases #$phases
+              (add-after 'unpack 'set-env
+                (lambda _
+                  (use-modules (loftix transform))
+                  (append-env "CFLAGS" "-fsanitize=address" "-O2 -g")
+                  (append-env "LDFLAGS" "-fsanitize=address" #f)
+                  (setenv "ASAN_OPTIONS" "detect_leaks=0"))))))
+       ((#:tests? _ #f)
+        #f)))))
 
 (define-public binutils-with-asan-2.32 (with-asan binutils-2.32))
 (define-public binutils-with-asan-2.30 (with-asan binutils-2.30))
@@ -685,6 +669,30 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
       (file-name (git-file-name name version))
       (sha256
        (base32 "0pkv26jxwgv5ax0ylfmi4h96h79hj4gvr95218ns8wngnmgr1ny6"))))))
+
+(define-public mupdf-1.12.0
+  (package
+    (inherit mupdf)
+    (name "mupdf")
+    (version "1.12.0")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://mupdf.com/downloads/archive/"
+                           "mupdf-" version "-source.tar.xz"))
+       (sha256
+        (base32 "0b9j0gqbc3jhmx87r6idcsh8lnb30840c3hyx6dk2gdjqqh3hysp"))))
+    (arguments
+     (list #:tests? #f                  ;no check target
+           #:make-flags #~(list "CC=gcc" "XCFLAGS=-fpic"
+                                "HAVE_GLUT=no" "HAVE_X11=no" "HAVE_CURL=no"
+                                (string-append "prefix=" #$output))
+           #:phases #~(modify-phases %standard-phases
+                        (delete 'configure))))
+    (native-inputs (list pkg-config))
+    (inputs '())))
+
+(define-public mupdf-with-asan-1.12.0 (with-asan mupdf-1.12.0))
 
 (define-public potrace-1.11
   (package
