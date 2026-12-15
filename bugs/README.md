@@ -387,6 +387,8 @@ of the proof-of-concept input files.
 ## Wasm3
 
 - [CVE-2021-38592](https://github.com/wasm3/wasm3/pull/301)
+- [CVE-2024-27528](https://github.com/wasm3/wasm3/issues/463)
+- [CVE-2025-15413](https://github.com/wasm3/wasm3/issues/543)
 
 
 ## ZZIPlib
