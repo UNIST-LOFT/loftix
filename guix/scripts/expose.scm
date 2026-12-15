@@ -108,7 +108,9 @@
        "cve/2015/9101/test11.wav")))
     ("libarchive"
      (("CVE-2016-5844" "3.2.0" "ubsan")
-      ("bsdtar" "-tf ~a" "cve/2016/5844/libarchive-signed-int-overflow.iso")))
+      ("bsdtar" "-tf ~a" "cve/2016/5844/libarchive-signed-int-overflow.iso"))
+     (("CVE-2020-9308" "3.4.1" "asan")
+      ("bsdtar" "-xOf ~a" "cve/2020/9308/20459.rar")))
     ("libjpeg-turbo"
      (("CVE-2012-2806" "1.2.0" "asan")
       ("djpeg" "~a" "cve/2012/2806/cnode0006-heap-buffer-overflow-796.jpg"))
@@ -208,6 +210,17 @@
     ("mujs"
      (("CVE-2019-11411" "1.0.5")
       ("mujs" "~a" "cve/2019/11411/700938.js")))
+    ("mupdf"
+     (("CVE-2017-17858" "1.12.0")
+      ("mutool" "info ~a" "cve/2017/17858/in1.pdf"))
+     (("CVE-2018-6187" "1.12.0" "asan")
+      ("mutool" "poster ~a /dev/null" "cve/2018/6187/crash.pdf"))
+     (("CVE-2018-1000038" "1.12.0" "asan")
+      ("mutool" "draw -o /dev/null ~a" "cve/2018/1000038/5494.pdf"))
+     (("CVE-2018-1000039" "1.12.0" "asan")
+      ("mutool" "draw -o /dev/null ~a" "cve/2018/1000039/5492.pdf"))
+     (("CVE-2018-1000051" "1.12.0" "asan")
+      ("mutool" "draw -o /dev/null ~a" "cve/2018/1000051/1.pdf")))
     ("potrace"
      (("CVE-2013-7437" "1.11")
       ("potrace" "-o /dev/null ~a"
@@ -229,7 +242,17 @@
      (("CVE-2023-47016" "5.3.1")
       ("radare2" "~a" "cve/2023/47016/rabin_hbo_194"))
      (("CVE-2025-63745" "6.0.4")
-      ("radare2" "~a" "cve/2025/63745/crash_002.bin")))
+      ("radare2" "~a" "cve/2025/63745/crash_002.bin"))
+     (("CVE-2026-14788" "6.0.4")
+      ("radare2" "-e cmd.load=0.- ~a" "cve/2026/14788/probe.elf")))
+    ("wasm3"
+     (("CVE-2021-38592" "0.5.0" "asan")
+      ("wasm3" "--stack-size 128 --func fib ~a 10"
+       "cve/2021/38592/5015159715266560.wasm"))
+     (("CVE-2024-27528" "0.5.0")
+      ("wasm3" "~a" "cve/2024/27528/52.wasm"))
+     (("CVE-2025-15413" "0.5.0")
+      ("wasm3" "~a" "cve/2025/15413/1.wasm")))
     ("zziplib"
      (("CVE-2017-5974" "0.13.62" "asan")
       ("unzzipcat-mem" "~a" "cve/2017/5974/heap-overflow.zip"))
