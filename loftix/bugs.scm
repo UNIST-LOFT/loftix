@@ -391,18 +391,32 @@
 
 (define-public lame-static-3.99.5 (static lame-3.99.5))
 
+(define-public libarchive-3.4.1
+  (package
+    (inherit libarchive)
+    (version "3.4.1")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://libarchive.org/downloads/libarchive-"
+                           version ".tar.xz"))
+       (sha256
+        (base32 "1xs2c3fsss1g2a6yzip98j9bl93pxd3gqwr4ivh2fc6c10py115v"))))))
+
 (define-public libarchive-3.2.0
   (package
     (inherit libarchive)
-    (name "libarchive")
     (version "3.2.0")
-    (source (origin
-              (method url-fetch)
-              (uri (string-append "https://libarchive.org/downloads/libarchive-"
-                                  version ".tar.gz"))
-              (sha256
-               (base32 "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))
-              (patches '())))))
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://libarchive.org/downloads/libarchive-"
+                           version ".tar.gz"))
+       (sha256
+        (base32 "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))))))
+
+(define-public libarchive-with-asan-3.4.1 (with-asan libarchive-3.4.1))
+(define-public libarchive-static-3.4.1 (static libarchive-3.4.1))
 
 (define-public libarchive-with-ubsan-3.2.0 (with-ubsan libarchive-3.2.0))
 (define-public libarchive-static-3.2.0 (static libarchive-3.2.0))
