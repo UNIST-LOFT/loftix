@@ -384,6 +384,11 @@ of the proof-of-concept input files.
 - [CVE-2026-14788](https://github.com/radareorg/radare2/issues/26049)
 
 
+## Wasm3
+
+- [CVE-2021-38592](https://github.com/wasm3/wasm3/pull/301)
+
+
 ## ZZIPlib
 
 - CVE-2017-5974: [heap buffer overflow][ago-2017-5974]

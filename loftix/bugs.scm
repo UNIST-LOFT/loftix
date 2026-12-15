@@ -786,6 +786,21 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
                 (setenv "LDFLAGS" "-fsanitize=address")
                 (setenv "ASAN_OPTIONS" "detect_leaks=0")))))))))
 
+(define-public wasm3-0.5.0
+  (package
+    (inherit wasm3)
+    (name "wasm3")
+    (version "0.5.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/wasm3/wasm3")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "07zzmk776j8ydyxhrnnjiscbhhmz182a62r6aix6kfk5kq2cwia2"))))))
+
 (define-public zziplib-0.13.62
   (package
     (inherit zziplib)
