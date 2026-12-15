@@ -244,7 +244,7 @@
      (("CVE-2025-63745" "6.0.4")
       ("radare2" "~a" "cve/2025/63745/crash_002.bin"))
      (("CVE-2026-14788" "6.0.4")
-      ("radare2" "-e cmd.load=0.- ~a" "cve/2026/14788/probe.elf")))
+      ("radare2" "-e cmd.load=o-. ~a" "cve/2026/14788/probe.elf")))
     ("wasm3"
      (("CVE-2021-38592" "0.5.0" "asan")
       ("wasm3" "--stack-size 128 --func fib ~a 10"
