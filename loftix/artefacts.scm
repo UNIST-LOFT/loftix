@@ -92,7 +92,7 @@
                 '("--generate-concrete" "--generate-binradar"))
                (copy-recursively "workdir/out" #$output))))
     (inputs (list (taosctha bug-id buggy-package)))
-    (native-inputs (list binradar binradar-benchmarks coreutils))
+    (native-inputs (list binradar binradar-resources coreutils))
     (home-page (package-home-page buggy-package))
     (synopsis (simple-format #f "BinRadar output of ~a in ~a@@~a"
                 bug-id
