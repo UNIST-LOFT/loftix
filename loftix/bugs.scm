@@ -781,18 +781,7 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
     (native-inputs (list pkg-config))
     (inputs (list capstone libuv libzip openssl zip zlib))))
 
-(define-public radare2-with-asan-5.3.1
-  (package/inherit radare2-5.3.1
-    (name "radare2-with-asan")
-    (arguments
-     (substitute-keyword-arguments arguments
-       ((#:phases phases #~%standard-phases)
-        #~(modify-phases #$phases
-            (add-before 'configure 'enable-asan
-              (lambda _
-                (setenv "CFLAGS" "-O2 -g -fsanitize=address")
-                (setenv "LDFLAGS" "-fsanitize=address")
-                (setenv "ASAN_OPTIONS" "detect_leaks=0")))))))))
+(define-public radare2-with-asan-5.3.1 (with-asan radare2-5.3.1))
 
 (define-public wasm3-0.5.0
   (package
