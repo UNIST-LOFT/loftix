@@ -391,53 +391,29 @@
 
 (define-public lame-static-3.99.5 (static lame-3.99.5))
 
+(define (libarchive-at-version base version checksum)
+  (at-version
+   base
+   version
+   (string-append "https://libarchive.org/downloads/libarchive-"
+                  version ".tar.xz")
+   checksum))
+
 (define-public libarchive-3.7.7
-  (package
-    (inherit libarchive)
-    (version "3.7.7")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://libarchive.org/downloads/libarchive-"
-                           version ".tar.xz"))
-       (sha256
-        (base32 "1vps57mrpqmrk4zayh5g5amqfq7031s5zzkkxsm7r71rqf1wv6l7"))))))
+  (libarchive-at-version
+   libarchive "3.7.7" "1vps57mrpqmrk4zayh5g5amqfq7031s5zzkkxsm7r71rqf1wv6l7"))
 
 (define-public libarchive-3.7.6
-  (package
-    (inherit libarchive)
-    (version "3.7.6")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://libarchive.org/downloads/libarchive-"
-                           version ".tar.xz"))
-       (sha256
-        (base32 "181vzmvd8y53rhsk788p4kvijqcsrcs18hnqghgfp8jx335zsbha"))))))
+  (libarchive-at-version
+   libarchive "3.7.6" "181vzmvd8y53rhsk788p4kvijqcsrcs18hnqghgfp8jx335zsbha"))
 
 (define-public libarchive-3.4.1
-  (package
-    (inherit libarchive)
-    (version "3.4.1")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://libarchive.org/downloads/libarchive-"
-                           version ".tar.xz"))
-       (sha256
-        (base32 "1xs2c3fsss1g2a6yzip98j9bl93pxd3gqwr4ivh2fc6c10py115v"))))))
+  (libarchive-at-version
+   libarchive "3.4.1" "1xs2c3fsss1g2a6yzip98j9bl93pxd3gqwr4ivh2fc6c10py115v"))
 
 (define-public libarchive-3.2.0
-  (package
-    (inherit libarchive)
-    (version "3.2.0")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "https://libarchive.org/downloads/libarchive-"
-                           version ".tar.gz"))
-       (sha256
-        (base32 "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))))))
+  (libarchive-at-version
+   libarchive "3.2.0" "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))
 
 (define-public libarchive-with-asan-3.7.7 (with-asan libarchive-3.7.7))
 (define-public libarchive-with-asan-3.4.1 (with-asan libarchive-3.4.1))
