@@ -159,15 +159,12 @@ of the proof-of-concept input files.
 
 ## libarchive
 
-- CVE-2016-5844: [signed integer overflow][libarchive-717]
-
-      guix shell libarchive-with-ubsan@3.2.0
-      bsdtar -tf cve/2016/5844/libarchive-signed-int-overflow.iso
-
-- CVE-2020-9308: [out-of-bound write][libarchive-1326]
-
-      guix shell libarchive-with-asan@3.4.1
-      bsdtar -xOf cve/2020/9308/20459.rar
+- [CVE-2016-5844](https://github.com/libarchive/libarchive/issues/717)
+- [CVE-2020-9308](https://github.com/libarchive/libarchive/pull/1326)
+- CVE-2024-48615
+- [CVE-2024-57970](https://github.com/libarchive/libarchive/pull/2422)
+- CVE-2025-1632
+- CVE-2025-25724
 
 
 ## libjpeg-turbo
@@ -478,8 +475,6 @@ of the proof-of-concept input files.
 [jq-3196]: https://github.com/jqlang/jq/issues/3196
 [jq-3262]: https://github.com/jqlang/jq/issues/3262
 [jq-3327]: https://github.com/jqlang/jq/issues/3327
-[libarchive-717]: https://github.com/libarchive/libarchive/issues/717
-[libarchive-1326]: https://github.com/libarchive/libarchive/pull/1326
 [libjpeg-turbo-258]: https://github.com/libjpeg-turbo/libjpeg-turbo/issues/258
 [libjpeg-turbo-305]: https://github.com/libjpeg-turbo/libjpeg-turbo/issues/305
 [libming-128]: https://github.com/libming/libming/issues/128

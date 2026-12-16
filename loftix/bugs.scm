@@ -391,6 +391,30 @@
 
 (define-public lame-static-3.99.5 (static lame-3.99.5))
 
+(define-public libarchive-3.7.7
+  (package
+    (inherit libarchive)
+    (version "3.7.7")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://libarchive.org/downloads/libarchive-"
+                           version ".tar.xz"))
+       (sha256
+        (base32 "1vps57mrpqmrk4zayh5g5amqfq7031s5zzkkxsm7r71rqf1wv6l7"))))))
+
+(define-public libarchive-3.7.6
+  (package
+    (inherit libarchive)
+    (version "3.7.6")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append "https://libarchive.org/downloads/libarchive-"
+                           version ".tar.xz"))
+       (sha256
+        (base32 "181vzmvd8y53rhsk788p4kvijqcsrcs18hnqghgfp8jx335zsbha"))))))
+
 (define-public libarchive-3.4.1
   (package
     (inherit libarchive)
@@ -415,10 +439,13 @@
        (sha256
         (base32 "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))))))
 
+(define-public libarchive-with-asan-3.7.7 (with-asan libarchive-3.7.7))
 (define-public libarchive-with-asan-3.4.1 (with-asan libarchive-3.4.1))
-(define-public libarchive-static-3.4.1 (static libarchive-3.4.1))
-
 (define-public libarchive-with-ubsan-3.2.0 (with-ubsan libarchive-3.2.0))
+
+(define-public libarchive-static-3.7.7 (static libarchive-3.7.7))
+(define-public libarchive-static-3.7.6 (static libarchive-3.7.6))
+(define-public libarchive-static-3.4.1 (static libarchive-3.4.1))
 (define-public libarchive-static-3.2.0 (static libarchive-3.2.0))
 
 (define (libjpeg-turbo-at-version base version checksum)

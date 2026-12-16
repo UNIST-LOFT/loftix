@@ -247,8 +247,20 @@ SPDX-FileCopyrightText = 'itchyny'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
-path = 'bugs/cve/2024/23337/3262.jq'
+path = [ 'bugs/cve/2024/23337/3262.jq',
+         'bugs/cve/2025/1632/poc.zip',
+         'bugs/cve/2025/25724/bug' ]
 SPDX-FileCopyrightText = 'Ekkosun'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/48615/poc.tar'
+SPDX-FileCopyrightText = '88Sanghy88'
+SPDX-License-Identifier = 'CC0-1.0'
+
+[[annotations]]
+path = 'bugs/cve/2024/57970/heap_of.tar'
+SPDX-FileCopyrightText = '김동건'
 SPDX-License-Identifier = 'CC0-1.0'
 
 [[annotations]]
