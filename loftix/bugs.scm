@@ -391,9 +391,9 @@
 
 (define-public lame-static-3.99.5 (static lame-3.99.5))
 
-(define (libarchive-at-version base version checksum)
+(define (libarchive-at-version version checksum)
   (at-version
-   base
+   libarchive
    version
    (string-append "https://libarchive.org/downloads/libarchive-"
                   version ".tar.xz")
@@ -401,19 +401,19 @@
 
 (define-public libarchive-3.7.7
   (libarchive-at-version
-   libarchive "3.7.7" "1vps57mrpqmrk4zayh5g5amqfq7031s5zzkkxsm7r71rqf1wv6l7"))
+   "3.7.7" "1vps57mrpqmrk4zayh5g5amqfq7031s5zzkkxsm7r71rqf1wv6l7"))
 
 (define-public libarchive-3.7.6
   (libarchive-at-version
-   libarchive "3.7.6" "181vzmvd8y53rhsk788p4kvijqcsrcs18hnqghgfp8jx335zsbha"))
+   "3.7.6" "181vzmvd8y53rhsk788p4kvijqcsrcs18hnqghgfp8jx335zsbha"))
 
 (define-public libarchive-3.4.1
   (libarchive-at-version
-   libarchive "3.4.1" "1xs2c3fsss1g2a6yzip98j9bl93pxd3gqwr4ivh2fc6c10py115v"))
+   "3.4.1" "1xs2c3fsss1g2a6yzip98j9bl93pxd3gqwr4ivh2fc6c10py115v"))
 
 (define-public libarchive-3.2.0
   (libarchive-at-version
-   libarchive "3.2.0" "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))
+   "3.2.0" "11xabdpmvdmcdkidigmqh4ymhra95lr7ipcys4hdq0gzf7ylbkkv"))
 
 (define-public libarchive-with-asan-3.7.7 (with-asan libarchive-3.7.7))
 (define-public libarchive-with-asan-3.4.1 (with-asan libarchive-3.4.1))
