@@ -28,11 +28,13 @@
   #:use-module (gnu packages image)
   #:use-module (gnu packages javascript)
   #:use-module (gnu packages libevent)
+  #:use-module (gnu packages llvm)
   #:use-module (gnu packages mp3)
   #:use-module (gnu packages pdf)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages pkg-config)
   #:use-module (gnu packages python)
+  #:use-module (gnu packages ruby)
   #:use-module (gnu packages swig)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages xml)
@@ -698,6 +700,38 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
 (define-public libxml2-static-2.9.4 (static libxml2-2.9.4))
 (define-public libxml2-static-2.9.3 (static libxml2-2.9.3))
 (define-public libxml2-static-2.9.0 (static libxml2-2.9.0))
+
+(define (mruby-at-version version checksum)
+  (at-version
+   (package/inherit mruby
+     (arguments
+      (substitute-keyword-arguments arguments
+        ((#:phases phases #~%standard-phases)
+         #~(modify-phases #$phases
+             (add-after 'install 'install-fuzzers
+               (lambda _
+                 (invoke "clang" "-Iinclude" "-Ibuild/host/include"
+                         "-fsanitize=fuzzer" "oss-fuzz/mruby_fuzzer.c"
+                         "-no-pie" "build/host/lib/libmruby.a"
+                         "-o" (in-vicinity #$output "bin/mruby-fuzzer"))))))))
+     (native-inputs (modify-inputs native-inputs
+                      (append clang))))
+   version
+   (git-reference (url "https://github.com/mruby/mruby")
+                  (commit version))
+   checksum))
+
+(define-public mruby-3.2.0
+  (mruby-at-version
+   "3.2.0" "0c0scaqbnywrd9z1z4rnnj345rjc3vbklszm0rc6y6rzx1cxnsij"))
+
+(define-public mruby-3.1.0
+  (mruby-at-version
+   "3.1.0" "0gnzip7qfadnl0r1k8bpc9a6796sy503h77ggds02wrz7mpq32nf"))
+
+(define-public mruby-3.0.0
+  (mruby-at-version
+   "3.0.0" "0izbbcdva7zvh00895yznxpwrfn6i84cgqv1ayzccf0si9kbnwhb"))
 
 (define-public mujs-1.0.5
   (package
