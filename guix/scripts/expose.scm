@@ -110,7 +110,15 @@
      (("CVE-2016-5844" "3.2.0" "ubsan")
       ("bsdtar" "-tf ~a" "cve/2016/5844/libarchive-signed-int-overflow.iso"))
      (("CVE-2020-9308" "3.4.1" "asan")
-      ("bsdtar" "-xOf ~a" "cve/2020/9308/20459.rar")))
+      ("bsdtar" "-tf ~a" "cve/2020/9308/20459.rar"))
+     (("CVE-2024-48615" "3.7.6")
+      ("bsdtar" "-tf ~a" "cve/2024/48615/poc.tar"))
+     (("CVE-2024-57970" "3.7.7" "asan")
+      ("bsdtar" "-tf ~a" "cve/2024/57970/heap_of.tar"))
+     (("CVE-2025-1632" "3.7.7")
+      ("bsdunzip" "-Z1 ~a" "cve/2025/1632/poc.zip"))
+     (("CVE-2025-25724" "3.7.7")
+      ("bsdtar" "-vvtf ~a" "cve/2025/25724/bug")))
     ("libjpeg-turbo"
      (("CVE-2012-2806" "1.2.0" "asan")
       ("djpeg" "~a" "cve/2012/2806/cnode0006-heap-buffer-overflow-796.jpg"))
@@ -156,6 +164,11 @@
       ("mobitool" "-eo /tmp ~a" "cve/2022/1987/poc.mobi"))
      (("CVE-2022-2279" "0.10" "asan")
       ("mobitool" "-eo /tmp ~a" "cve/2022/2279/poc_n.mobi")))
+    ("libredwg"
+     (("CVE-2021-28236" "0.12.3")
+      ("dwg2dxf" "-byo /dev/null ~a" "cve/2021/28236/poc1.dwg"))
+     (("CVE-2026-15184" "0.13.3")
+      ("dwggrep" "any ~a" "cve/2026/15184/poc.dwg")))
     ("libtiff"
      (("CVE-2014-8128" "4.0.3")
       ("thumbnail" "~a /dev/null" "cve/2014/8128/03_thumbnail.tiff"))
