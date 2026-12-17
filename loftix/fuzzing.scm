@@ -237,8 +237,8 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
 
 (define-public aflplusplus-for-binradar
   (let ((base-version "3.13a")
-        (commit "07d4bc1ed1578134ea105d3eac8b2f1b51cce0dc")
-        (revision "targeted"))
+        (commit "9c263d18ef385f94244f961b1d9c42444dc00feb")
+        (revision "binradar"))
     (hidden-package
       (package
         (inherit aflplusplus)
@@ -252,7 +252,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
                  (commit commit)))
            (file-name (git-file-name name version))
            (sha256
-            (base32 "0mnh767w7c20k07ck6ncyl48kcp82xap4ysy1g0wphx9rkrsm14p"))
+            (base32 "0ras0fx51jwkfs229j30bvfykjy3y297llfx876b2rprpdwxhlmc"))
            (modules '((guix build utils)))
            (snippet #~(substitute* "GNUmakefile"
                         (("^install: .*") "install: binary-only\n")
