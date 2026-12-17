@@ -163,55 +163,19 @@ and congruence relations.")
                      ("FIND" . "find")
                      ("FUZZOLIC" . "fuzzolic")
                      ("PARALLEL" . "parallel")
-                     ("QEMUAFL" . "afl-qemu-trace")
-                     ("VALGRIND" . "valgrind"))))
+                     ("QEMUAFL" . "afl-qemu-trace"))))
       #:phases
       #~(modify-phases %standard-phases
           (replace 'configure zig-configure))))
     (native-inputs (list zig-0.16))
     (inputs
-     (list (package
-             (inherit aflplusplus)
-             (name "aflplusplus")
-             (version "5.03c")
-             (source
-              (origin
-                (method git-fetch)
-                (uri (git-reference
-                      (url "https://github.com/AFLplusplus/AFLplusplus")
-                      (commit (string-append "v" version))))
-                (file-name (git-file-name name version))
-                (sha256
-                 (base32
-                  "13536ml58k42gl0jsiyzhr0ny8j16xqyqihcsglm77kph7ziy3li"))))
-             (inputs
-              (modify-inputs inputs
-               (replace
-                "qemu"
-                (let ((revision "4")
-                      (commit "15ca888f23c652b977149080bd8d83668f3d04e4")
-                      (checksum
-                       "1786fy5jif78qz2wamddl4yfigmc0r1a719s5d2q1nxwkbwfqk1v"))
-                  (package
-                    (inherit (lookup-package-input aflplusplus "qemu"))
-                    (name "qemu")
-                    (version (git-version "5.2.50" revision commit))
-                    (source
-                     (origin
-                       (method git-fetch)
-                       (uri (git-reference
-                             (url "https://github.com/AFLplusplus/qemuafl")
-                             (commit commit)
-                             (recursive? #t)))
-                       (file-name (git-file-name name version))
-                       (sha256 (base32 checksum))))))))))
+     (list aflplusplus-for-taosc
            dyninst
            e9patch
            fann
            findutils
            fuzzolic
-           parallel
-           valgrind))
+           parallel))
     (synopsis "Emergency binary patcher")
     (description "Taosc generates emergent fixes for binaries.")
     (home-page "https://chim.loan/taosc")

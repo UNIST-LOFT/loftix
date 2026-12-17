@@ -302,6 +302,33 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
         (inputs (modify-inputs inputs
                   (replace "qemu" qemu-for-binradar-stacktrace)))))))
 
+(define-public aflplusplus-for-taosc
+  (hidden-package
+   (package
+     (inherit aflplusplus)
+     (name "aflplusplus")
+     (version "5.03c")
+     (source
+      (origin
+        (method git-fetch)
+        (uri (git-reference
+              (url "https://github.com/AFLplusplus/AFLplusplus")
+              (commit (string-append "v" version))))
+        (file-name (git-file-name name version))
+        (sha256
+         (base32 "13536ml58k42gl0jsiyzhr0ny8j16xqyqihcsglm77kph7ziy3li"))
+        (modules '((guix build utils)))
+        ;; This drastically improves performance at the risk of false positives
+        ;; in some memory-manipulating functions in the standard library
+        ;; with load widening when the compiler figures out they are
+        ;; reimplemented in QASAN runtime and swap in the fast variant.
+        (snippet #~(substitute* "qemu_mode/libqasan/Makefile"
+                     (("-I \\.\\./qemuafl/qemuafl/" cflags)
+                      (string-append cflags " -O2"))))))
+     (inputs
+      (modify-inputs inputs
+       (replace "qemu" qemu-for-aflplusplus-for-taosc))))))
+
 (define-public binradar-solver
   (package
     (inherit fuzzolic-solver)

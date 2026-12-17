@@ -16,6 +16,28 @@
   #:use-module (guix packages)
   #:use-module (guix utils))
 
+(define-public qemu-for-aflplusplus-for-taosc
+  ;; This cherry-picks the tracing fix while side-stepping:
+  ;; https://github.com/AFLplusplus/qemuafl/pull/90
+  (let ((revision "4")
+        (commit "15ca888f23c652b977149080bd8d83668f3d04e4"))
+    (hidden-package
+     (package
+       (inherit qemu-for-aflplusplus)
+       (name "qemu")
+       (version (git-version "5.2.50" revision commit))
+       (source
+        (origin
+          (method git-fetch)
+          (uri (git-reference
+                (url "https://github.com/AFLplusplus/qemuafl")
+                (commit commit)
+                (recursive? #t)))
+          (file-name (git-file-name name version))
+          (sha256
+           (base32
+            "1786fy5jif78qz2wamddl4yfigmc0r1a719s5d2q1nxwkbwfqk1v"))))))))
+
 (define-public qemu-for-fuzzolic
   (let ((base qemu-minimal)
         (base-version "4.1.1")
