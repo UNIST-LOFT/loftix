@@ -78,6 +78,11 @@
       ("readelf" "-w ~a" "cve/2018/10372/bug3"))
      (("CVE-2019-9077" "2.32" "asan")
       ("readelf" "-a ~a" "cve/2019/9077/hbo2")))
+    ("htslib"
+     (("OSS-Fuzz-42481620" "1.10.2")
+      ("htsfile" "-cH ~a" "oss-fuzz/42481620/5711296702185472"))
+     (("OSS-Fuzz-42482360" "1.10.2")
+      ("htsfile" "-cH ~a" "oss-fuzz/42482360/5085640728510464")))
     ("jasper"
      (("CVE-2016-8691" "1.900.3")
       ("imginfo" "-f ~a" "cve/2016/8691/11.crash"))
