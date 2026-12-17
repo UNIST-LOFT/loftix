@@ -99,6 +99,12 @@ of the proof-of-concept input files.
       shred -n4 -s7 /dev/null  # or: $(xargs -0 -a gnu/26545/argv)
 
 
+## HTSlib
+
+- [OSS Fuzz 42481620](https://issues.oss-fuzz.com/issues/42481620)
+- [OSS Fuzz 42482360](https://issues.oss-fuzz.com/issues/42482360)
+
+
 ## JasPer
 
 - CVE-2016-8691: [divide-by-zero][jasper-22]

@@ -310,52 +310,18 @@
 (define-public coreutils-with-make-prime-list-static-8.23
   (static coreutils-with-make-prime-list-8.23))
 
-(define* (htslib-at-version version checksum #:optional (unbundle? #t))
-  (at-version
-   (package/inherit htslib
-     (source
-      (let ((base (package-source htslib)))
-        (origin
-          (inherit base)
-          (snippet (and unbundle? (origin-snippet base))))))
-     (arguments
-      (substitute-keyword-arguments arguments
-        ((#:phases phases #~%standard-phases)
-         #~(modify-phases #$phases
-             (add-after 'build 'build-fuzzer
-               (lambda _
-                 (invoke
-                  "make"
-                  "CC=clang -fsanitize=fuzzer"
-                  "CFLAGS=-g -O3 -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION"
-                  "LDFLAGS=-no-pie"
-                  "test/fuzz/hts_open_fuzzer")))
-             (add-after 'install 'install-fuzzer
-               (lambda _
-                (install-file "test/fuzz/hts_open_fuzzer"
-                              (in-vicinity #$output "bin"))))))))
-     (native-inputs (modify-inputs native-inputs
-                      (append clang))))
-   version
-   (string-append "https://github.com/samtools/htslib/releases/download/"
-                  version "/htslib-" version ".tar.bz2")
-   checksum))
-
-(define-public htslib-1.19
-  (htslib-at-version
-   "1.19" "0dh79lwpspwwfbkmllrrhbk8nkvlfc5b5ib4d0xg5ld79w6c8lc7"))
-
-(define-public htslib-1.18
-  (htslib-at-version
-   "1.18" "13zik8557mvlh652r4jwbdn01177v8azjknzz8dhlcm2jfjm7azi"))
-
-(define-public htslib-1.11
-  (htslib-at-version
-   "1.11" "1mrq4mihzx37yqhj3sfz6da6mw49niia808bzsw2gkkgmadxvyng" #f))
-
 (define-public htslib-1.10.2
-  (htslib-at-version
-   "1.10.2" "0f8rglbvf4aaw41i2sxlpq7pvhly93sjqiz0l4q3hwki5zg47dg3" #f))
+  (package
+    (inherit htslib)
+    (version "1.10.2")
+    (source
+     (origin
+       (method url-fetch)
+       (uri (string-append
+             "https://github.com/samtools/htslib/releases/download/"
+             version "/htslib-" version ".tar.bz2"))
+       (sha256
+        (base32 "0f8rglbvf4aaw41i2sxlpq7pvhly93sjqiz0l4q3hwki5zg47dg3"))))))
 
 (define (jasper-at-version version checksum)
   (package

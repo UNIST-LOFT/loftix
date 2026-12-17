@@ -374,6 +374,7 @@ path = [ '**/README.md',
          'bugs/cve/2024/27528/52.wasm',
          'bugs/cve/2024/53427/3196.json',
          'bugs/cve/2025/15413/1.wasm',
-         'bugs/cve/2026/14788/probe.elf' ]
+         'bugs/cve/2026/14788/probe.elf',
+         'bugs/oss-fuzz/*' ]
 SPDX-FileCopyrightText = 'None'
 SPDX-License-Identifier = 'CC0-1.0'
