@@ -1,0 +1,28 @@
+Lower the number of load and store instructions in memset,
+which are instrumented in QASAN
+
+SPDX-FileCopyrightText: 2026 한승헌
+SPDX-FileCopyrightText: 2026 Nguyễn Gia Phong
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+diff --git a/qemu_mode/libqasan/string.c b/qemu_mode/libqasan/string.c
+index cd14d57b7172..42abad777bf7 100644
+--- a/qemu_mode/libqasan/string.c
++++ b/qemu_mode/libqasan/string.c
+@@ -68,6 +68,16 @@ void *__libqasan_memmove(void *dest, const void *src, size_t n) {
+ void *__libqasan_memset(void *s, int c, size_t n) {
+ 
+   unsigned char *b = s;
++  __int128_t window;
++  __builtin_memset(&window, (unsigned char)c, sizeof(window));
++  // Misaligned store is not supported on e.g. ARM.
++  while ((size_t) b % sizeof(window) && n--)
++    *(b++) = (unsigned char)c;
++  while (n > sizeof(window)) {
++    __builtin_memcpy(b, &window, sizeof(window));
++    b += sizeof(window);
++    n -= sizeof(window);
++  }
+   while (n--)
+     *(b++) = (unsigned char)c;
+   return s;

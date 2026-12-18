@@ -316,7 +316,9 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
               (commit (string-append "v" version))))
         (file-name (git-file-name name version))
         (sha256
-         (base32 "13536ml58k42gl0jsiyzhr0ny8j16xqyqihcsglm77kph7ziy3li"))))
+         (base32 "13536ml58k42gl0jsiyzhr0ny8j16xqyqihcsglm77kph7ziy3li"))
+        (patches
+         (search-patches "patches/aflplusplus-optimize-qasan-memset.patch"))))
      (inputs
       (modify-inputs inputs
        (replace "qemu" qemu-for-aflplusplus-for-taosc))))))
