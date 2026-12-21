@@ -310,9 +310,38 @@
 (define-public coreutils-with-make-prime-list-static-8.23
   (static coreutils-with-make-prime-list-8.23))
 
-(define-public htslib-1.10.2
+(define-public htslib-1.19
   (package
     (inherit htslib)
+    (version "1.19")
+    (source
+     (origin
+       (inherit (package-source htslib))
+       (uri (string-append
+             "https://github.com/samtools/htslib/releases/download/"
+             version "/htslib-" version ".tar.bz2"))
+       (sha256
+        (base32 "0dh79lwpspwwfbkmllrrhbk8nkvlfc5b5ib4d0xg5ld79w6c8lc7"))))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-after 'build 'build-fuzzer
+              (lambda _
+                (invoke
+                 "make"
+                 "CFLAGS=-g -O3 -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION"
+                 (string-append "LDFLAGS=-no-pie "
+                                #$(local-file "aux/run-libfuzzer-test.c"))
+                 "test/fuzz/hts_open_fuzzer")))
+            (add-after 'install 'install-fuzzer
+              (lambda _
+               (install-file "test/fuzz/hts_open_fuzzer"
+                             (in-vicinity #$output "bin"))))))))))
+
+(define-public htslib-1.10.2
+  (package
+    (inherit htslib-1.19)
     (version "1.10.2")
     (source
      (origin

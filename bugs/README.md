@@ -103,6 +103,9 @@ of the proof-of-concept input files.
 
 - [OSS Fuzz 42481620](https://issues.oss-fuzz.com/issues/42481620)
 - [OSS Fuzz 42482360](https://issues.oss-fuzz.com/issues/42482360)
+- [OSS Fuzz 42485645](https://issues.oss-fuzz.com/issues/42485645)
+- [OSS Fuzz 42531503](https://issues.oss-fuzz.com/issues/42531503)
+- [OSS Fuzz 42531989](https://issues.oss-fuzz.com/issues/42531989)
 
 
 ## JasPer
