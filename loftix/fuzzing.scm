@@ -6,7 +6,6 @@
 (define-module (loftix fuzzing)
   #:use-module (gnu packages)
   #:use-module (gnu packages base)
-  #:use-module (gnu packages c)
   #:use-module (gnu packages check)
   #:use-module (gnu packages gcc)
   #:use-module (gnu packages debug)
@@ -33,7 +32,8 @@
   #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (loftix deduction)
-  #:use-module (loftix emulation))
+  #:use-module (loftix emulation)
+  #:use-module (loftix logging))
 
 (define-public afl-dyninst
   (package
@@ -237,7 +237,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
 
 (define-public aflplusplus-for-binradar
   (let ((base-version "3.13a")
-        (commit "9c263d18ef385f94244f961b1d9c42444dc00feb")
+        (commit "458175895c331e3263ebb86ea9933ee5e7b5f30d")
         (revision "binradar"))
     (hidden-package
       (package
@@ -252,7 +252,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
                  (commit commit)))
            (file-name (git-file-name name version))
            (sha256
-            (base32 "0ras0fx51jwkfs229j30bvfykjy3y297llfx876b2rprpdwxhlmc"))
+            (base32 "1jwjgbg47m8cdd5nawxfyi2nnc1yvfk86m3yrxikjgy5nvyd1dyr"))
            (modules '((guix build utils)))
            (snippet #~(substitute* "GNUmakefile"
                         (("^install: .*") "install: binary-only\n")
@@ -282,25 +282,10 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
                   (replace "qemu" qemu-for-aflplusplus-for-binradar)))))))
 
 (define-public aflplusplus-for-binradar-stacktrace
-  (let ((base-version "3.13a")
-        (commit "14cd46bb8d70d136426cbe3fb7ab734a1c15ce8e")
-        (revision "binradar"))
-    (hidden-package
-      (package
-        (inherit aflplusplus-for-binradar)
-        (name "aflplusplus-for-binradar-stacktrace")
-        (version (git-version base-version revision commit))
-        (source
-         (origin
-           (inherit (package-source aflplusplus-for-binradar))
-           (uri (git-reference
-                 (url "https://github.com/hsh814/AFLplusplus")
-                 (commit commit)))
-           (file-name (git-file-name name version))
-           (sha256
-            (base32 "1n6yrfkcqg7zgjfsmnvykpyqcwil1ppq92097rmnc47gdbd1wfif"))))
-        (inputs (modify-inputs inputs
-                  (replace "qemu" qemu-for-binradar-stacktrace)))))))
+  (package/inherit aflplusplus-for-binradar
+    (name "aflplusplus-for-binradar-stacktrace")
+    (inputs (modify-inputs inputs
+              (replace "qemu" qemu-for-binradar-stacktrace)))))
 
 (define-public aflplusplus-for-taosc
   (hidden-package
@@ -327,7 +312,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
   (package
     (inherit fuzzolic-solver)
     (name "binradar-solver")
-    (version "0.4.1")
+    (version "0.5.0")
     (source
      (origin
        (method git-fetch)
@@ -336,7 +321,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
              (commit version)))
        (file-name (git-file-name "binradar" version))
        (sha256
-        (base32 "084b3wp6448v21i18wp3j4xpwqnd5fsfpmjrq57lxn06sman5gww"))
+        (base32 "1cggzh48isiilv0hwwmq670xjif5zs5s30lxb8sngw7q0mh2xa7w"))
        (patches
         (search-patches "patches/binradar-solver-unbundle.patch"
                         "patches/binradar-utils-make.patch"
@@ -400,6 +385,12 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
      (substitute-keyword-arguments arguments
        ((#:phases phases)
         #~(modify-phases #$phases
+            (add-after 'unpack 'unuse-orjson
+              (lambda _
+                (substitute* "pyproject.toml"
+                  ((".*orjson.*") ""))
+                (substitute* (find-files "binradar" "\\.py$")
+                  (("orjson") "json"))))
             (replace 'patch-paths
               (lambda* (#:key inputs #:allow-other-keys)
                 (substitute* '("binradar/paths.py"
@@ -456,8 +447,7 @@ fuzzolic-with-afl = 'fuzzolic.run_afl_fuzzolic:main'
                      (search-input-file inputs "bin/just")))
                   (("\"objdump\"")
                    (simple-format #f "~s"
-                     (search-input-file inputs "bin/objdump"))))))
-            (delete 'validate-runpath)))
+                     (search-input-file inputs "bin/objdump"))))))))
        ((#:tests? _ #t)
         #f)))
     (native-inputs (list python-pytest python-setuptools))
