@@ -134,7 +134,7 @@ and congruence relations.")
 (define-public taosc
   (package
     (name "taosc")
-    (version "0.3.0-alpha.13")
+    (version "0.3.0-alpha.14")
     (source
      (origin
        (method fossil-fetch)
@@ -142,7 +142,7 @@ and congruence relations.")
              (uri "https://chim.loan/taosc")
              (check-in version)))
        (sha256
-        (base32 "1jzxd7yvq4invjx85bjsd97422vxkyh2nqlxpayjv3y3vrfq29bs"))))
+        (base32 "16ajhmzfx44ljvv3bp1301pgwnymqzn619la3gn4d8izd99yb6n3"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -169,7 +169,7 @@ and congruence relations.")
           (replace 'configure zig-configure))))
     (native-inputs (list zig-0.16))
     (inputs
-     (list aflplusplus-for-taosc
+     (list aflplusplus-for-binradar-stacktrace
            dyninst
            e9patch
            fann
