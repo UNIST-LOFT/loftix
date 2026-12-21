@@ -154,7 +154,7 @@
 
 (define-public qemu-for-binradar-stacktrace
   (let ((base-version "5.2.50")
-        (commit "f5d323c9ebc4bbb9c39189105cfde53e734eca9b")
+        (commit "98fefe74e849d4c4863d023fc5ced8563765d833")
         (revision "binradar_stacktrace"))
     (hidden-package
       (package
@@ -170,7 +170,7 @@
                  (recursive? #t)))
            (file-name (git-file-name name version))
            (sha256
-            (base32 "16pdrgk4f9h9yjg3qggk78jyxmjcgllbzl023k6072w0672wzyrr"))
+            (base32 "1xd6ich8c5c1y69b7k57vwwip9y56m6sqgwfhgkpb9177ckw8gyr"))
            (patches
             (search-patches "patches/qemu-io-uring-2.2.patch"))
            (modules '((guix build utils)))
