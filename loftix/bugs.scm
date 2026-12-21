@@ -754,8 +754,9 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
              (add-after 'install 'install-fuzzers
                (lambda _
                  (invoke "clang" "-Iinclude" "-Ibuild/host/include"
-                         "-fsanitize=fuzzer" "oss-fuzz/mruby_fuzzer.c"
+                         "-fsanitize=fuzzer-no-link" "oss-fuzz/mruby_fuzzer.c"
                          "-no-pie" "build/host/lib/libmruby.a"
+                         #$(local-file "aux/run-libfuzzer-test.c")
                          "-o" (in-vicinity #$output "bin/mruby-fuzzer"))))))))
      (native-inputs (modify-inputs native-inputs
                       (append clang))))
