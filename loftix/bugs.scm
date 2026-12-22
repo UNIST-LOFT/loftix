@@ -622,17 +622,40 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
        (sha256
         (base32 "0vl1x20zw4nafw86f98w5i5sry7krvj20igzh6j7fivlibkzdwc3"))))))
 
+(define (libredwg-at-version version checksum)
+  (at-version
+   (package/inherit libredwg
+     (arguments
+      (substitute-keyword-arguments arguments
+        ((#:configure-flags _)
+         #~'("--disable-bindings"
+             "CFLAGS=-Wno-error=implicit-function-declaration"))
+        ((#:phases phases #~%standard-phases)
+         #~(modify-phases #$phases
+             (add-after 'install 'install-fuzz-reproducer
+               (lambda _
+                 (invoke #$(cc-for-target) "-g" "-O3"
+                         "-Iinclude" "-Isrc"
+                         #$(local-file "aux/run-libfuzzer-test.c")
+                         "examples/llvmfuzz.c" "src/.libs/libredwg.a" "-lm"
+                         "-o" (in-vicinity #$output "bin/dwgfuzz"))))))
+        ((#:tests? _ #t)
+         #f))))
+   version
+   (string-append "mirror://gnu/libredwg/libredwg-" version ".tar.xz")
+   checksum))
+
+(define-public libredwg-0.12.5
+  (libredwg-at-version
+   "0.12.5" "1gginbl76vmpccjwx93cmg8ibap8l40swly3bjv7rhmdwv6ikpnk"))
+
+(define-public libredwg-0.12.4
+  (libredwg-at-version
+   "0.12.4" "05v5k8fkx4z1p81x9kna7nlzmyx09dn686rj2zprnkf337qmg24i"))
+
 (define-public libredwg-0.12.3
-  (package
-    (inherit libredwg)
-    (version "0.12.3")
-    (source
-     (origin
-       (method url-fetch)
-       (uri (string-append "mirror://gnu/libredwg/libredwg-"
-                           version ".tar.xz"))
-       (sha256
-        (base32 "1vhm3r3zr8hh0jbvv6qdykh1x14r4c1arl1qj48i4cx2dd3366mk"))))))
+  (libredwg-at-version
+   "0.12.3" "1vhm3r3zr8hh0jbvv6qdykh1x14r4c1arl1qj48i4cx2dd3366mk"))
 
 (define-public libredwg-static-0.13.3 (static libredwg-0.13.3))
 (define-public libredwg-static-0.12.3 (static libredwg-0.12.3))

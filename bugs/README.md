@@ -241,6 +241,20 @@ of the proof-of-concept input files.
 
 - [CVE-2021-28236](https://github.com/LibreDWG/libredwg/issues/324)
 - [CVE-2026-15184](https://github.com/LibreDWG/libredwg/issues/1253)
+- [OSS Fuzz 42494290](https://issues.oss-fuzz.com/issues/42494290)
+- [OSS Fuzz 42494459](https://issues.oss-fuzz.com/issues/42494459)
+- [OSS Fuzz 42495163](https://issues.oss-fuzz.com/issues/42495163)
+- [OSS Fuzz 42495298](https://issues.oss-fuzz.com/issues/42495298)
+- [OSS Fuzz 42495603](https://issues.oss-fuzz.com/issues/42495603)
+- [OSS Fuzz 42495705](https://issues.oss-fuzz.com/issues/42495705)
+- [OSS Fuzz 42497064](https://issues.oss-fuzz.com/issues/42497064)
+- [OSS Fuzz 42497067](https://issues.oss-fuzz.com/issues/42497067)
+- [OSS Fuzz 42497499](https://issues.oss-fuzz.com/issues/42497499)
+- [OSS Fuzz 42508240](https://issues.oss-fuzz.com/issues/42508240)
+- [OSS Fuzz 42508287](https://issues.oss-fuzz.com/issues/42508287)
+- [OSS Fuzz 42508289](https://issues.oss-fuzz.com/issues/42508289)
+- [OSS Fuzz 42510914](https://issues.oss-fuzz.com/issues/42510914)
+- [OSS Fuzz 42529452](https://issues.oss-fuzz.com/issues/42529452)
 
 
 ## libtiff
