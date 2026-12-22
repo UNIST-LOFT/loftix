@@ -438,6 +438,43 @@
 
 (define-public lame-static-3.99.5 (static lame-3.99.5))
 
+(define (leptonica-at-version version checksum)
+  (at-version
+   (package/inherit leptonica
+     (arguments
+      (substitute-keyword-arguments arguments
+        ((#:make-flags flags #~'())
+         #~(cons* "fuzzers"
+                  (string-append "LIB_FUZZING_ENGINE=-lz "
+                                 #$(local-file "aux/run-libfuzzer-test.c"))
+                  #$flags))
+        ((#:phases phases #~%standard-phases)
+         #~(modify-phases #$phases
+             (add-after 'unpack 'disable-broken-fuzzer
+               (lambda _
+                 (substitute* "Makefile.am"
+                   ((".*boxfunc5_fuzzer.*") ""))))
+             (add-after 'install 'install-fuzz-reproducer
+               (lambda _
+                 (for-each
+                  (lambda (fuzzer)
+                    (copy-file
+                     fuzzer (string-append
+                             #$output "/bin/" (basename fuzzer))))
+                  (find-files "." "_fuzzer$")))))))))
+   version
+   (git-reference (url "https://github.com/DanBloomberg/leptonica")
+                  (commit version))
+   checksum))
+
+(define-public leptonica-1.84.1
+  (leptonica-at-version
+   "1.84.1" "0b4ikf1p2ll4310n4dg5lg0b79wys71fb6nj22i7pz17wjdma0j8"))
+
+(define-public leptonica-1.82.0
+  (leptonica-at-version
+   "1.82.0" "0c96df961zbm8cr27jvkqx5vcn1x8rvrkpaji3yj7hk4i2yp0hh9"))
+
 (define (libarchive-at-version version checksum)
   (at-version
    libarchive

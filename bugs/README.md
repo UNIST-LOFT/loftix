@@ -166,6 +166,12 @@ of the proof-of-concept input files.
 - [CVE-2015-9101](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=777161)
 
 
+## Leptonica
+
+- [OSS Fuzz 42507762](https://issues.oss-fuzz.com/issues/42507762)
+- [OSS Fuzz 42532498](https://issues.oss-fuzz.com/issues/42532498)
+
+
 ## libarchive
 
 - [CVE-2016-5844](https://github.com/libarchive/libarchive/issues/717)
