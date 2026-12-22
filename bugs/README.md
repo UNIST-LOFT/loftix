@@ -176,6 +176,31 @@ of the proof-of-concept input files.
 - CVE-2025-25724
 
 
+## libdwarf
+
+- [OSS Fuzz 42521587](https://issues.oss-fuzz.com/issues/42521587)
+- [OSS Fuzz 42521592](https://issues.oss-fuzz.com/issues/42521592)
+- [OSS Fuzz 42521597](https://issues.oss-fuzz.com/issues/42521597)
+- [OSS Fuzz 42521611](https://issues.oss-fuzz.com/issues/42521611)
+- [OSS Fuzz 42521609](https://issues.oss-fuzz.com/issues/42521609)
+- [OSS Fuzz 42521607](https://issues.oss-fuzz.com/issues/42521607)
+- [OSS Fuzz 42521820](https://issues.oss-fuzz.com/issues/42521820)
+- [OSS Fuzz 42522076](https://issues.oss-fuzz.com/issues/42522076)
+- [OSS Fuzz 42522668](https://issues.oss-fuzz.com/issues/42522668)
+- [OSS Fuzz 42522683](https://issues.oss-fuzz.com/issues/42522683)
+- [OSS Fuzz 42522777](https://issues.oss-fuzz.com/issues/42522777)
+- [OSS Fuzz 42523176](https://issues.oss-fuzz.com/issues/42523176)
+- [OSS Fuzz 42524514](https://issues.oss-fuzz.com/issues/42524514)
+- [OSS Fuzz 42525052](https://issues.oss-fuzz.com/issues/42525052)
+- [OSS Fuzz 42525082](https://issues.oss-fuzz.com/issues/42525082)
+- [OSS Fuzz 42525273](https://issues.oss-fuzz.com/issues/42525273)
+- [OSS Fuzz 42525468](https://issues.oss-fuzz.com/issues/42525468)
+- [OSS Fuzz 42525625](https://issues.oss-fuzz.com/issues/42525625)
+- [OSS Fuzz 42526087](https://issues.oss-fuzz.com/issues/42526087)
+- [OSS Fuzz 42528352](https://issues.oss-fuzz.com/issues/42528352)
+- [OSS Fuzz 42532906](https://issues.oss-fuzz.com/issues/42532906)
+
+
 ## libjpeg-turbo
 
 - CVE-2012-2806: [heap buffer overflow][chromium-40058947]

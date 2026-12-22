@@ -24,6 +24,7 @@
   #:use-module (gnu packages compiler-tools)
   #:use-module (gnu packages compression)
   #:use-module (gnu packages ebook)
+  #:use-module (gnu packages elf)
   #:use-module (gnu packages engineering)
   #:use-module (gnu packages fontutils)
   #:use-module (gnu packages image)
@@ -469,6 +470,46 @@
 (define-public libarchive-static-3.7.6 (static libarchive-3.7.6))
 (define-public libarchive-static-3.4.1 (static libarchive-3.4.1))
 (define-public libarchive-static-3.2.0 (static libarchive-3.2.0))
+
+(define (libdwarf-at-version version checksum)
+  (at-version
+   (package/inherit libdwarf
+     (arguments
+      (substitute-keyword-arguments arguments
+        ((#:phases phases #~%standard-phases)
+         #~(modify-phases #$phases
+             (add-after 'install 'install-fuzz-reproducer
+               (lambda _
+                 (for-each
+                  (lambda (fuzzer)
+                    (invoke #$(cc-for-target) "-g" "-O3"
+                            "-Isrc/lib/libdwarf"
+                            #$(local-file "aux/run-libfuzzer-test.c")
+                            fuzzer "src/lib/libdwarf/.libs/libdwarf.a"
+                            "-o" (string-append
+                                  #$output "/bin/dwarf_"
+                                  (basename fuzzer ".c"))))
+                  (find-files "fuzz" "^fuzz_.*\\.c$")))))))))
+   version
+   (git-reference (url "https://github.com/davea42/libdwarf-code")
+                  (commit (string-append "v" version)))
+   checksum))
+
+(define-public libdwarf-0.9.1
+  (libdwarf-at-version
+   "0.9.1" "0k87krg3q2q4656b6x2n8j1fvyx69ivbnffinpacxf5hmkf5ghyq"))
+
+(define-public libdwarf-0.8.0
+  (libdwarf-at-version
+   "0.8.0-fixedtag" "04z1rc5hasqr3jcm6pn3hwms4l6gxb6nj1m3is8kpiwyfc0czsgm"))
+
+(define-public libdwarf-0.7.0
+  (libdwarf-at-version
+   "0.7.0" "1fbl5a5rk5d1qnr7ml34hz5jacf8yqf47jrwq0917mhwknjs7yxh"))
+
+(define-public libdwarf-0.6.0
+  (libdwarf-at-version
+   "0.6.0" "1yvkck95qazk6zc2pkm98ypv75mp5bpf2pdkq2p9yygyxj592lbn"))
 
 (define (libjpeg-turbo-at-version base version checksum)
   (at-version
