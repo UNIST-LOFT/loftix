@@ -373,6 +373,16 @@ of the proof-of-concept input files.
       xmllint --recover cve/2017/5969/crash-libxml2-recover.xml
 
 
+## MATIO
+
+- [OSS Fuzz 42477890](https://issues.oss-fuzz.com/issues/42477890)
+- [OSS Fuzz 42477896](https://issues.oss-fuzz.com/issues/42477896)
+- [OSS Fuzz 42491698](https://issues.oss-fuzz.com/issues/42491698)
+- [OSS Fuzz 42491912](https://issues.oss-fuzz.com/issues/42491912)
+- [OSS Fuzz 42489565](https://issues.oss-fuzz.com/issues/42489565)
+- [OSS Fuzz 42518516](https://issues.oss-fuzz.com/issues/42518516)
+
+
 ## MuJS
 
 - [CVE-2019-11411](https://bugs.ghostscript.com/show_bug.cgi?id=700938)

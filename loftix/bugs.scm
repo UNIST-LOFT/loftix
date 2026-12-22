@@ -30,6 +30,7 @@
   #:use-module (gnu packages javascript)
   #:use-module (gnu packages libevent)
   #:use-module (gnu packages llvm)
+  #:use-module (gnu packages maths)
   #:use-module (gnu packages mp3)
   #:use-module (gnu packages pdf)
   #:use-module (gnu packages perl)
@@ -737,6 +738,61 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
 (define-public libxml2-static-2.9.4 (static libxml2-2.9.4))
 (define-public libxml2-static-2.9.3 (static libxml2-2.9.3))
 (define-public libxml2-static-2.9.0 (static libxml2-2.9.0))
+
+(define (matio-at-version version checksum)
+  (package
+    (inherit matio)
+    (name "matio")
+    (version version)
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/tbeu/matio")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256 (base32 checksum))))
+    (arguments
+     (substitute-keyword-arguments arguments
+       ((#:tests? _ #f)
+        #f)
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (add-after 'install 'install-fuzz-reproducer
+              (lambda _
+                (invoke #$(cc-for-target) "-g" "-O2" "-Isrc" "-Iossfuzz"
+                        #$(local-file "aux/matio-read.cc")
+                        "src/.libs/libmatio.a" "-lhdf5" "-lz"
+                        "-o" (in-vicinity #$output "bin/matio-read"))))))))
+    (native-inputs (modify-inputs native-inputs
+                     (append autoconf automake libtool)))))
+
+(define-public matio-1.5.23
+  (matio-at-version
+   "1.5.23" "1pd1isxdvvp32i4yj0rfgfcd1qzxing5d5f0mwvwgp5d3gq8nm79"))
+
+(define-public matio-1.5.19
+  (matio-at-version
+   "1.5.19" "1lsqh2lj8a4ww48dv2i0vybbjs99nb34x0m1ydqh8xq8ng3jb0rs"))
+
+(define-public matio-1.5.17
+  (let ((commit "f03c68d37f33bb7c979ffcc33d5bb6a82816a955")
+        (revision "26"))
+    (package
+      (inherit matio-1.5.19)
+      (name "matio")
+      (version (git-version "1.5.17" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://github.com/tbeu/matio")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0yr9c36pcyhqhlk061azyfgl8qdwkh08q6xafqqnb5mg2jmj6mha"))))
+      (inputs (modify-inputs inputs
+                (replace "hdf5" hdf5-1.10))))))
 
 (define (mruby-at-version version checksum)
   (at-version
