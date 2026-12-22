@@ -701,15 +701,8 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
 (define-public libtiff-with-ubsan-float-cast-overflow-4.0.7
   (with-ubsan-float-cast-overflow libtiff-4.0.7))
 
-(define (libxml2-at-version base version checksum)
+(define (libxml2-at-version version checksum)
   (at-version
-   base
-   version
-   (string-append "ftp://xmlsoft.org/libxml2/libxml2-" version ".tar.gz")
-   checksum))
-
-(define-public libxml2-2.9.4
-  (libxml2-at-version
    (package
      (inherit libxml2)
      (source (origin (inherit (package-source libxml2))
@@ -723,20 +716,21 @@ It can be used from PHP, Perl, Ruby, Python, C, C++ and Java.")
                                  (file-pattern "^catalog\\.xml$")
                                  (file-type 'regular))))
      (search-paths native-search-paths))
-   "2.9.4"
-   "0g336cr0bw6dax1q48bblphmchgihx9p1pjmxdnrd6sh3qci3fgz"))
+   version
+   (string-append "ftp://xmlsoft.org/libxml2/libxml2-" version ".tar.gz")
+   checksum))
+
+(define-public libxml2-2.9.4
+  (libxml2-at-version
+   "2.9.4" "0g336cr0bw6dax1q48bblphmchgihx9p1pjmxdnrd6sh3qci3fgz"))
 
 (define-public libxml2-2.9.3
   (libxml2-at-version
-   libxml2-2.9.4
-   "2.9.3"
-   "0bd17g6znn2r98gzpjppsqjg33iraky4px923j3k8kdl8qgy7sad"))
+   "2.9.3" "0bd17g6znn2r98gzpjppsqjg33iraky4px923j3k8kdl8qgy7sad"))
 
 (define-public libxml2-2.9.0
   (libxml2-at-version
-   libxml2-2.9.4
-   "2.9.0"
-   "10ib8bpar2pl68aqksfinvfmqknwnk7i35ibq6yjl8dpb0cxj9dd"))
+   "2.9.0" "10ib8bpar2pl68aqksfinvfmqknwnk7i35ibq6yjl8dpb0cxj9dd"))
 
 (define-public libxml2-with-asan-2.9.3 (with-asan libxml2-2.9.3))
 (define-public libxml2-with-asan-2.9.0 (with-asan libxml2-2.9.0))
